@@ -36,7 +36,9 @@ Publish the project root to a static host. For a GitHub Pages project site, serv
 
 ## Contribute
 
-Have an idea for an icon? Open a GitHub issue describing what it looks like at rest and what moves on hover. For example, “An envelope whose flap lifts when you point at it.” If GlyphHop earns a place in your toolbox, star the repository or [follow Faizan on GitHub](https://github.com/faizanmustafav3).
+Want to make your first contribution? Pick an [open starter issue](https://github.com/faizanmustafav3/GlyphHop/contribute) and use the [contribution guide](CONTRIBUTING.md) to try your change and open a pull request.
+
+Have an idea for an icon? Open a GitHub issue describing what it looks like at rest and what moves on hover, like the [envelope with a lifting flap](https://github.com/faizanmustafav3/GlyphHop/issues/1). If GlyphHop earns a place in your toolbox, star the repository or [follow Faizan on GitHub](https://github.com/faizanmustafav3).
 
 ## License
 
