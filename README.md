@@ -4,7 +4,7 @@ A sun that spins, a cow that twitches its ears, a coffee cup with rising steam. 
 
 **[Try GlyphHop in your browser](https://faizanmustafav3.github.io/GlyphHop/)**
 
-![GlyphHop showing its animated icon gallery and a freshly created coffee mug](assets/glyphhop-studio.png)
+![GlyphHop’s motion playground, pastel icon gallery, and icon maker](assets/glyphhop-studio.png)
 
 ## Try it locally
 
@@ -14,7 +14,7 @@ Download the project and open `index.html` to explore the gallery. For API conne
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Pick **Clover the Cow** in the playground and hover to see its ears twitch. Choose **Copy SVG + CSS** on its gallery card and paste the snippet into an HTML page. The export includes its animation keyframes and follows the visitor’s reduced-motion preference.
+Pick **Clover the Cow** in the playground and choose **Play motion** to see its ears twitch. Choose **Copy code** in the playground or the copy button on its gallery card and paste the snippet into an HTML page. The export includes its animation keyframes and follows the visitor’s reduced-motion preference.
 
 ## Make an icon
 
@@ -32,7 +32,7 @@ The browser sends prompts and credentials directly to the displayed endpoint. Us
 
 ## Host the studio
 
-Publish the project root to a static host. For a GitHub Pages project site, serve the root of your publishing branch. GlyphHop uses the repository name in the default Pages URL to display a **Star on GitHub** link next to the creator credit. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+Publish the project root to a static host. For a GitHub Pages project site, serve the root of your publishing branch. GlyphHop uses the repository name in the default Pages URL to link the **Star on GitHub** button in the header to that repository. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 
 ## Contribute
 
