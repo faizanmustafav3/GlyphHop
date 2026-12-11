@@ -1,0 +1,41 @@
+# GlyphHop
+
+A sun that spins, a cow that twitches its ears, a coffee cup with rising steam. GlyphHop is an animated SVG icon studio by [Faizan Mustafa](https://github.com/faizanmustafav3). Preview an icon, copy its SVG and CSS, and paste it into your own page.
+
+![GlyphHop showing its animated icon gallery and a freshly created coffee mug](assets/glyphhop-studio.png)
+
+## Try it locally
+
+Download the project and open `index.html` to explore the gallery. For API connections, serve the project from a local origin. With Python 3 installed, run this in the project folder, then open [localhost:8000](http://localhost:8000).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Pick **Clover the Cow** in the playground and hover to see its ears twitch. Choose **Copy SVG + CSS** on its gallery card and paste the snippet into an HTML page. The export includes its animation keyframes and follows the visitor’s reduced-motion preference.
+
+## Make an icon
+
+**Presets** run in the browser. Try the coffee cup, rocket, bell, heart, lightbulb, or lightning bolt. Each creation appears in **My creations** for the current page session. Copy any icons you want to keep before reloading.
+
+**My provider** turns a description into a custom icon. Try “A paper plane that tilts and lifts when I hover.”
+
+1. Select **Connect API** and choose OpenAI, Anthropic, DeepSeek, Google Gemini, OpenRouter, or **Custom endpoint**.
+2. Enter a model ID available to your account and your personal API key. For a custom endpoint, select its API format and enter the full request URL.
+3. Optionally choose **Test connection** to send a short request. Choose **Use provider** to activate the connection, then submit your description in the icon maker.
+
+Custom endpoints can use the OpenAI Chat Completions format with bearer authentication or the Anthropic Messages format with an API key header. For example, an OpenAI-compatible local server might use `http://localhost:1234/v1/chat/completions`. Use the model ID your server exposes. The key field is optional for custom servers that accept unauthenticated requests.
+
+The browser sends prompts and credentials directly to the displayed endpoint. Use an endpoint you trust and a personal key with a spending limit where available. Connections stay in tab memory and clear on reload or **Clear all**. Both testing and generating can use provider credits. If the browser cannot reach your provider, check the full URL and whether the endpoint allows requests from your studio’s origin (CORS).
+
+## Host the studio
+
+Publish the project root to a static host. For a GitHub Pages project site, serve the root of your publishing branch. GlyphHop uses the repository name in the default Pages URL to display a **Star on GitHub** link next to the creator credit. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+
+## Contribute
+
+Have an idea for an icon? Open a GitHub issue describing what it looks like at rest and what moves on hover. For example, “An envelope whose flap lifts when you point at it.” If GlyphHop earns a place in your toolbox, star the repository or [follow Faizan on GitHub](https://github.com/faizanmustafav3).
+
+## License
+
+GlyphHop and its bundled icons are distributed under the [MIT License](LICENSE).

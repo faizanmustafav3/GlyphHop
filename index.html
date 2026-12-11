@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" class="cds-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlyphHop — Animated SVG Icon Studio</title>
+  <meta name="description" content="Preview animated SVG icons, copy the HTML and CSS, or design a new icon with your own AI provider in GlyphHop.">
+  <meta name="author" content="Faizan Mustafa">
+  <meta property="og:title" content="GlyphHop — Animated SVG Icon Studio">
+  <meta property="og:description" content="A sun that spins, a cow that chews, a bell that rings. Pick an icon and take its motion with you.">
+  <meta property="og:type" content="website">
+  
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+  :root {
+    --cds-surface-0: #ffffff;
+    --cds-surface-1: #fbfaf8;
+    --cds-surface-2: #f3f0e8;
+    --cds-surface-3: #e8e4d8;
+    --cds-surface-card: #ffffff;
+    --cds-border: #e8e4d8;
+    --cds-border-subtle: #f0ece2;
+    --cds-border-focus: #d9653b;
+    
+    --cds-text-primary: #191816;
+    --cds-text-secondary: #635f56;
+    --cds-text-muted: #9c978b;
+    
+    --cds-accent: #d9653b;
+    --cds-accent-hover: #c4542c;
+    --cds-accent-subtle: #fcf1eb;
+    --cds-accent-border: #f7d6c6;
+    --cds-accent-glow: rgba(217, 101, 59, 0.16);
+    
+    --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    --shadow-sm: 0 1px 2px rgba(25, 24, 22, 0.04);
+    --shadow-md: 0 4px 14px rgba(25, 24, 22, 0.06);
+    --shadow-lg: 0 16px 36px rgba(25, 24, 22, 0.09);
+    --shadow-card: 0 2px 8px rgba(25, 24, 22, 0.03), 0 1px 2px rgba(25, 24, 22, 0.02);
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
+  }
+
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: var(--font-ui);
+    background: var(--cds-surface-1);
+    color: var(--cds-text-primary);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* App Layout */
+  .app-layout {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* LEFT PANEL: STUDIO & CANVAS */
+  .studio-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    background: var(--cds-surface-1);
+  }
+
+  .studio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    border-bottom: 1px solid var(--cds-border);
+    background: var(--cds-surface-0);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Animated Brand Sparkle */
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #d9653b 0%, #b84a22 100%);
+    color: #fff;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(217, 101, 59, 0.28);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-logo svg {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .brand-group:hover .brand-logo svg {
+    transform: rotate(90deg) scale(1.15);
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cds-text-primary);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-subtitle {
+    font-size: 12px;
+    color: var(--cds-text-secondary);
+  }
+
+  .studio-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Animated Search Control */
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cds-surface-1);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-pill);
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--cds-text-primary);
+    width: 240px;
+    transition: all 0.2s ease;
+  }
+
+  .search-box svg {
+    transform-box: view-box;
+    transform-origin: 7px 7px;
+    transition: transform 300ms ease;
+    flex-shrink: 0;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--cds-accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--cds-accent-glow);
+  }
+
+  .search-box:focus-within svg {
+    transform: scale(1.15) rotate(-10deg);
+    stroke: var(--cds-accent);
+  }
+
+  .search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    width: 100%;
+    color: var(--cds-text-primary);
+  }
+
+  .studio-content {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1040px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Interactive Workbench Hero Card */
+  .workbench-card {
+    background: var(--cds-surface-0);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .workbench-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--cds-accent);
+  }
+
+  .workbench-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cds-text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .workbench-info p {
+    font-size: 12.5px;
+    color: var(--cds-text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Center Live Stage */
+  .workbench-stage {
+    background: radial-gradient(circle at 50% 50%, #ffffff 0%, var(--cds-surface-2) 100%);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-md);
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 170px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+  }
+
+  .workbench-stage-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--cds-accent-subtle);
+    border: 1px solid var(--cds-accent-border);
+    color: var(--cds-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(1.15);
+  }
+
+  .workbench-stage-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cds-text-primary);
+  }
+
+  .workbench-stage-subtitle {
+    font-size: 10.5px;
+    color: var(--cds-text-muted);
+  }
+
+  .dock-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dock-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cds-text-muted);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    background: var(--cds-surface-0);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 6px 20px rgba(25, 24, 22, 0.06);
+    width: fit-content;
+    max-height: 380px;
+    overflow-y: auto;
+  }
+
+  .nav-list button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    color: var(--cds-text-secondary);
+    font-size: 0.875rem;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .nav-list button:hover {
+    background: rgba(25, 24, 22, 0.06);
+    color: var(--cds-text-primary);
+  }
+
+  /* Filter Tabs */
+  .filter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--cds-border);
+    background: var(--cds-surface-0);
+    color: var(--cds-text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tab-btn svg {
+    transform-box: view-box;
+    transition: transform 200ms ease;
+  }
+
+  .tab-btn:hover svg {
+    transform: scale(1.15);
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--cds-text-primary);
+    color: #ffffff;
+    border-color: var(--cds-text-primary);
+  }
+
+  .tab-btn.active svg {
+    stroke: #ffffff;
+  }
+
+  /* Gallery Grid */
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 16px;
+  }
+
+  .icon-card {
+    background: var(--cds-surface-card);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-md);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-card);
+    position: relative;
+  }
+
+  .icon-card:hover {
+    border-color: var(--cds-accent);
+    box-shadow: 0 10px 28px rgba(217, 101, 59, 0.1);
+    transform: translateY(-3px);
+  }
+
+  .icon-card-preview {
+    width: 58px;
+    height: 58px;
+    border-radius: var(--radius-md);
+    background: var(--cds-surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cds-text-secondary);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .icon-card:hover .icon-card-preview {
+    background: var(--cds-accent-subtle);
+    color: var(--cds-accent);
+    transform: scale(1.05);
+  }
+
+  .icon-card-info {
+    text-align: center;
+    width: 100%;
+  }
+
+  .icon-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cds-text-primary);
+    margin-bottom: 2px;
+  }
+
+  .icon-card-type {
+    font-size: 11px;
+    color: var(--cds-text-muted);
+  }
+
+  .icon-card-actions {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+
+  /* Custom Animated Copy Button Icon */
+  .icon-card-btn {
+    flex: 1;
+    padding: 8px 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: inherit;
+    background: var(--cds-surface-1);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-sm);
+    color: var(--cds-text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .copy-icon-svg .copy-top-sheet {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .icon-card-btn:hover .copy-icon-svg .copy-top-sheet,
+  .btn-action:hover .copy-icon-svg .copy-top-sheet {
+    transform: translate(-1.5px, -1.5px);
+  }
+
+  .icon-card-btn:hover {
+    background: var(--cds-surface-0);
+    color: var(--cds-text-primary);
+    border-color: var(--cds-text-secondary);
+  }
+
+  /* RIGHT PANEL: CHATBOT */
+  .chatbot-panel {
+    width: 450px;
+    min-width: 390px;
+    max-width: 520px;
+    height: 100%;
+    background: var(--cds-surface-0);
+    border-left: 1px solid var(--cds-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: -6px 0 30px rgba(25, 24, 22, 0.04);
+  }
+
+  .chat-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--cds-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .chat-header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Animated Sparkle in Header */
+  .ai-badge-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--cds-accent-subtle);
+    border: 1px solid var(--cds-accent-border);
+    color: var(--cds-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-badge-icon svg {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    animation: sparkle-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes sparkle-pulse {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50%      { transform: rotate(45deg) scale(1.12); }
+  }
+
+  .chat-header-title h2 {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .chat-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .model-select {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cds-border);
+    background: var(--cds-surface-1);
+    color: var(--cds-text-primary);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.15s;
+  }
+
+  .model-select:focus {
+    border-color: var(--cds-accent);
+    box-shadow: 0 0 0 2px var(--cds-accent-glow);
+  }
+
+  .btn-icon {
+    background: var(--cds-surface-1);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--cds-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  /* Animated Settings Key Icon */
+  .key-icon-svg .key-teeth {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    transition: transform 300ms ease;
+  }
+
+  .btn-icon:hover .key-icon-svg .key-teeth {
+    transform: rotate(45deg);
+  }
+
+  .btn-icon:hover {
+    background: var(--cds-surface-2);
+    color: var(--cds-text-primary);
+  }
+
+  .key-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e2b340;
+  }
+
+  .key-indicator.active {
+    background: #27ae60;
+    box-shadow: 0 0 8px rgba(39, 174, 96, 0.7);
+  }
+
+  /* Chat Messages Stream */
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: #fff;
+  }
+
+  .msg-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    animation: fadeInMsg 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fadeInMsg {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg-row.user {
+    flex-direction: row-reverse;
+  }
+
+  .msg-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .msg-row.assistant .msg-avatar {
+    background: var(--cds-accent-subtle);
+    color: var(--cds-accent);
+    border: 1px solid var(--cds-accent-border);
+  }
+
+  .msg-row.user .msg-avatar {
+    background: var(--cds-surface-3);
+    color: var(--cds-text-primary);
+  }
+
+  .msg-body {
+    max-width: 86%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .msg-bubble {
+    padding: 13px 17px;
+    border-radius: var(--radius-lg);
+    font-size: 13.5px;
+    line-height: 1.55;
+    word-break: break-word;
+  }
+
+  .msg-row.user .msg-bubble {
+    background: var(--cds-accent);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(217, 101, 59, 0.2);
+  }
+
+  .msg-row.assistant .msg-bubble {
+    background: var(--cds-surface-1);
+    color: var(--cds-text-primary);
+    border: 1px solid var(--cds-border);
+    border-bottom-left-radius: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .msg-bubble p {
+    margin-bottom: 8px;
+  }
+  .msg-bubble p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Generated Icon Showcase Card inside Chat */
+  .chat-icon-card {
+    background: var(--cds-surface-0);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .chat-icon-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chat-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .chat-icon-title h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cds-text-primary);
+  }
+
+  .chat-icon-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: #eef2ff;
+    color: #4f46e5;
+  }
+
+  /* Interactive Spotlight Canvas Box */
+  .chat-preview-stage {
+    background: radial-gradient(circle at 50% 50%, #ffffff 0%, var(--cds-surface-2) 100%);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-md);
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .chat-preview-stage:hover {
+    border-color: var(--cds-accent);
+    box-shadow: 0 0 0 3px var(--cds-accent-glow);
+  }
+
+  .chat-preview-icon-wrapper {
+    transform: scale(1.4);
+    color: var(--cds-text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .chat-preview-hint {
+    position: absolute;
+    bottom: 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--cds-text-muted);
+    letter-spacing: 0.02em;
+    user-select: none;
+    transition: color 0.15s;
+  }
+
+  .chat-preview-stage:hover .chat-preview-hint {
+    color: var(--cds-accent);
+  }
+
+  /* Card Action Toolbar */
+  .chat-icon-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-action {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cds-border);
+    background: var(--cds-surface-1);
+    color: var(--cds-text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .btn-action.primary {
+    background: var(--cds-accent);
+    color: #fff;
+    border-color: var(--cds-accent);
+    box-shadow: 0 2px 8px rgba(217, 101, 59, 0.25);
+  }
+
+  .btn-action.primary:hover {
+    background: var(--cds-accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-action:hover:not(.primary) {
+    background: var(--cds-surface-2);
+  }
+
+  /* Code Drawer Accordion */
+  .code-drawer {
+    background: var(--cds-surface-1);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-size: 11px;
+    font-family: var(--font-mono);
+  }
+
+  .code-drawer-toggle {
+    padding: 7px 12px;
+    background: var(--cds-surface-2);
+    color: var(--cds-text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+
+  .code-drawer-content {
+    padding: 12px;
+    max-height: 140px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: var(--cds-text-primary);
+    display: none;
+    line-height: 1.5;
+  }
+
+  .code-drawer.open .code-drawer-content {
+    display: block;
+  }
+
+  /* Quick Suggestion Pills Carousel */
+  .quick-tags-container {
+    padding: 10px 18px 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .quick-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: inherit;
+    padding: 5px 12px;
+    background: var(--cds-surface-2);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-pill);
+    color: var(--cds-text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .quick-tag:hover {
+    background: var(--cds-surface-0);
+    color: var(--cds-text-primary);
+    border-color: var(--cds-accent);
+    transform: translateY(-1px);
+  }
+
+  /* Floating Modern Chat Input */
+  .chat-input-area {
+    padding: 14px 18px 18px;
+    border-top: 1px solid var(--cds-border);
+    background: var(--cds-surface-0);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .chat-input-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    background: var(--cds-surface-1);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--radius-md);
+    padding: 9px 12px;
+    transition: all 0.2s ease;
+  }
+
+  .chat-input-wrapper:focus-within {
+    border-color: var(--cds-accent);
+    box-shadow: 0 4px 18px var(--cds-accent-glow);
+    background: #fff;
+  }
+
+  .chat-textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13.5px;
+    resize: none;
+    max-height: 120px;
+    min-height: 26px;
+    color: var(--cds-text-primary);
+  }
+
+  /* Custom Animated Send Button */
+  .btn-send {
+    background: var(--cds-accent);
+    color: #fff;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(217, 101, 59, 0.3);
+  }
+
+  .btn-send svg {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .btn-send:hover:not(:disabled) svg {
+    transform: translate(2px, -2px) scale(1.1);
+  }
+
+  .btn-send:hover:not(:disabled) {
+    background: var(--cds-accent-hover);
+  }
+
+  .btn-send:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .chat-disclaimer {
+    font-size: 11px;
+    color: var(--cds-text-muted);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(50px);
+    background: #191816;
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* Modal */
+  .modal-box::backdrop { background: rgba(25, 24, 22, 0.45); backdrop-filter: blur(4px); }
+  .modal-box:not([open]) { display: none; }
+  .modal-box {
+    margin: auto;
+    max-height: 92dvh;
+    overflow-y: auto;
+    background: var(--cds-surface-0);
+    border-radius: var(--radius-lg);
+    width: 480px;
+    max-width: 92vw;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--cds-border);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .input-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .input-field-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cds-text-secondary);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .input-field-group label span {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--cds-text-muted);
+  }
+
+  .input-field-group input {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cds-border);
+    outline: none;
+    background: var(--cds-surface-1);
+    color: var(--cds-text-primary);
+    transition: all 0.15s;
+  }
+
+  .input-field-group input:focus {
+    border-color: var(--cds-accent);
+    background: #fff;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  [hidden] { display: none !important; }
+  .maker-shortcut { display: none; }
+  .filter-tabs { margin-bottom: 12px; }
+  .empty-gallery { color: var(--cds-text-secondary); grid-column: 1 / -1; padding: 18px 0; }
+  #connection-form { display: grid; gap: 18px; }
+  .modal-body p, .modal-box small { color: var(--cds-text-secondary); line-height: 1.5; }
+  .input-field-group input:read-only { color: var(--cds-text-muted); }
+  .modal-footer { flex-wrap: wrap; gap: 8px; }
+  #btn-clear-keys { margin-right: auto; }
+  #connection-feedback:empty { display: none; }
+  #connection-feedback[data-error="true"] { color: #a52b20; }
+  #copy-source { width: 100%; font: 12px var(--font-mono); }
+  .nav-list { display: grid; grid-template-columns: repeat(3, 36px); }
+  .nav-list button { border: 0; background: transparent; }
+  .chat-disclaimer a { color: inherit; }
+  @media (max-width: 1040px) {
+    .workbench-card { grid-template-columns: 1fr auto; }
+    .workbench-info { grid-column: 1 / -1; }
+  }
+  @media (max-width: 800px) {
+    body, .app-layout { display: block; width: 100%; height: auto; overflow: visible; }
+    .studio-panel { height: auto; overflow: visible; }
+    .studio-toolbar { width: 100%; align-items: center; gap: 10px; }
+    .maker-shortcut { display: inline-block; color: var(--cds-accent-hover); font-weight: 700; }
+    .search-box { flex: 1; width: auto; }
+    .studio-header { position: static; flex-wrap: wrap; gap: 10px; padding: 15px 18px; }
+    .studio-content { padding: 16px; }
+    .workbench-card { padding: 16px; gap: 12px; }
+    .workbench-stage { min-width: 0; padding: 12px 6px; }
+    .filter-tabs, .chat-header { flex-wrap: wrap; gap: 6px; }
+    .showcase-grid { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; }
+    .chatbot-panel { width: 100%; min-width: 0; max-width: none; height: 85dvh; border-top: 1px solid var(--cds-border); }
+    .chat-header { position: static; padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  </style>
+  <style id="dynamic-icon-styles"></style>
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- LEFT: STUDIO & SHOWCASE -->
+  <main class="studio-panel">
+    <header class="studio-header">
+      <div class="brand-group" title="GlyphHop animated icon studio">
+        <div class="brand-logo">
+          <!-- Animated Brand Sparkle Icon -->
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 1.5v13 M1.5 8h13 M3.4 3.4l9.2 9.2 M12.6 3.4l-9.2 9.2"/>
+            <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">GlyphHop</h1>
+          <p class="brand-subtitle">Animated SVG icon studio</p>
+        </div>
+      </div>
+      
+      <div class="studio-toolbar">
+        <a class="maker-shortcut" href="#maker">Icon maker ↓</a>
+        <div class="search-box">
+          <!-- Animated Search Lens Icon -->
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6.8" cy="6.8" r="4.3"/>
+            <path d="M10.2 10.2L14 14"/>
+          </svg>
+          <input type="text" id="search-input" aria-label="Search icons" placeholder="Search animated icons...">
+        </div>
+      </div>
+    </header>
+
+    <div class="studio-content">
+      <!-- Interactive Workbench Hero Card -->
+      <section class="workbench-card">
+        <div class="workbench-info">
+          <h3>Motion playground</h3>
+          <p>Pick an icon to preview its motion. Copy its SVG and CSS into your own page.</p>
+        </div>
+        
+        <!-- Live Spotlight Center Stage -->
+        <div class="workbench-stage group" id="workbench-active-stage">
+          <div class="workbench-stage-icon" id="stage-icon-preview">
+            <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle class="sun-core" cx="8" cy="8" r="3"></circle><path class="sun-rays" d="M8 1.4v2.2 M8 12.4v2.2 M1.4 8h2.2 M12.4 8h2.2 M11.1 4.9l1.6-1.6 M11.1 11.1l1.6 1.6 M4.9 11.1l-1.6 1.6 M4.9 4.9l-1.6-1.6"></path></svg>
+          </div>
+          <div class="workbench-stage-title" id="stage-icon-name">Sun</div>
+          <div class="workbench-stage-subtitle">Hover to trigger motion</div>
+        </div>
+
+        <div class="dock-container">
+          <span class="dock-label">Pick an icon</span>
+          <div class="nav-list" id="main-nav-dock">
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid Showcase Section -->
+      <section>
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-filter="all">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+            All Icons (<span id="total-count">9</span>)
+          </button>
+          <button class="tab-btn" data-filter="core">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><path d="M8 5v6 M5 8h6"/></svg>
+            Core UI
+          </button>
+          <button class="tab-btn" data-filter="vector">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13L13 3 M13 8V3H8"/></svg>
+            Illustrations
+          </button>
+          <button class="tab-btn" data-filter="ai">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12 M2 8h12"/></svg>
+            My creations
+          </button>
+        </div>
+
+        <div class="showcase-grid" id="showcase-grid">
+          <!-- Cards populated dynamically -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- RIGHT: CHATBOT -->
+  <aside class="chatbot-panel" id="maker">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <div class="ai-badge-icon">
+          <!-- Animated AI Sparkle Vector -->
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 1v14 M1 8h14 M3.5 3.5l9 9 M12.5 3.5l-9 9"/>
+            <circle cx="8" cy="8" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Icon maker</h2>
+        </div>
+      </div>
+      <div class="chat-actions">
+        <select class="model-select" id="model-select" aria-label="Generation mode">
+          <option value="preset">Presets</option>
+          <option value="live">My provider</option>
+        </select>
+        
+        <button class="btn-icon" id="btn-open-keys" title="Manage your AI connection">
+          <!-- Animated Key / Gear Vector -->
+          <svg class="key-icon-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="4"/>
+            <path class="key-teeth" d="M9 9l5 5 M12 12l2-1 M13.5 13.5l1.5-1"/>
+          </svg>
+          <span class="key-indicator" id="key-status-dot"></span>
+          <span>Connect API</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Messages Container -->
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg-row assistant">
+        <div class="msg-avatar">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 2v12 M2 8h12 M4 4l8 8 M12 4l-8 8"/></svg>
+        </div>
+        <div class="msg-body">
+          <div class="msg-bubble">
+            <p><strong>Try a steaming coffee cup.</strong></p>
+            <p>Pick a preset below to add its animation to your gallery.</p>
+            <p style="font-size:12px; color:var(--cds-text-secondary);">For a custom design, connect your AI provider and describe what should move.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Tags Carousel -->
+    <div class="quick-tags-container">
+      <button class="quick-tag" onclick="sendQuickPrompt('Create a coffee mug icon with subtle rising steam on hover')">☕ Coffee Mug</button>
+      <button class="quick-tag" onclick="sendQuickPrompt('Create a rocket icon with flame vibration and launching lift on hover')">🚀 Rocket Launch</button>
+      <button class="quick-tag" onclick="sendQuickPrompt('Create a notification bell icon that shakes and wiggles on hover')">🔔 Shaking Bell</button>
+      <button class="quick-tag" onclick="sendQuickPrompt('Create a beating heart icon with dual pulsing heartbeat on hover')">❤️ Beating Heart</button>
+      <button class="quick-tag" onclick="sendQuickPrompt('Create a glowing lightbulb icon with rotating energy sparks on hover')">💡 Lightbulb</button>
+    </div>
+
+    <!-- Input Form -->
+    <div class="chat-input-area">
+      <div class="chat-input-wrapper">
+        <textarea class="chat-textarea" id="chat-input" aria-label="Icon description" placeholder="Try a bell, rocket, or coffee cup…" rows="1"></textarea>
+        
+        <!-- Animated Send Button -->
+        <button class="btn-send" id="btn-send" title="Send message (Enter)">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2L7 9 M14 2L9.5 14L7 9L2 6.5L14 2Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="chat-disclaimer">
+        <span>Built by <a href="https://github.com/faizanmustafav3">Faizan Mustafa</a></span>
+        <span>•</span>
+        <span id="maker-footer">Enter ↵ to send</span>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<dialog class="modal-box" id="api-key-modal" aria-labelledby="connection-title">
+  <form id="connection-form" autocomplete="off">
+    <div class="modal-header">
+      <h2 id="connection-title">Connect your AI provider</h2>
+      <button type="button" class="btn-icon" id="btn-close-modal" aria-label="Close settings">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Use a personal key for this tab. Reloading clears your connections. Testing or generating sends a request directly to the endpoint shown and may use provider credits.</p>
+      <div class="input-field-group">
+        <label for="provider">Provider</label>
+        <select id="provider" class="model-select"></select>
+      </div>
+      <div class="input-field-group">
+        <label for="endpoint">API endpoint</label>
+        <input id="endpoint" type="url" required spellcheck="false" placeholder="https://your-provider.example/v1/chat/completions">
+        <small id="endpoint-hint" hidden>Enter the full request URL, including the API path.</small>
+      </div>
+      <div class="input-field-group" id="protocol-field" hidden>
+        <label for="protocol">API format</label>
+        <select id="protocol" class="model-select">
+          <option value="chat">OpenAI Chat Completions</option>
+          <option value="messages">Anthropic Messages</option>
+        </select>
+      </div>
+      <div class="input-field-group">
+        <label for="model">Model ID</label>
+        <input id="model" required spellcheck="false" placeholder="Model ID from your provider">
+      </div>
+      <div class="input-field-group">
+        <label for="api-key">API key</label>
+        <input type="password" id="api-key" autocomplete="off" spellcheck="false">
+      </div>
+      <p id="connection-feedback" role="status"></p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-action" id="btn-clear-keys">Clear all</button>
+      <button type="button" class="btn-action" id="btn-test-keys">Test connection</button>
+      <button class="btn-action primary" type="submit">Use provider</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal-box" id="copy-dialog" aria-labelledby="copy-title">
+  <div class="modal-header">
+    <h2 id="copy-title">Copy icon code</h2>
+    <button type="button" class="btn-icon" onclick="this.closest('dialog').close()" aria-label="Close code">✕</button>
+  </div>
+  <p>Select and copy the snippet into your HTML.</p>
+  <textarea id="copy-source" readonly aria-label="Icon HTML and CSS" rows="10"></textarea>
+</dialog>
+
+<!-- Toast Message -->
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// INITIAL ICON REGISTRY
+const iconRegistry = [
+  {
+    id: 'projects',
+    name: 'Folder',
+    type: 'core',
+    typeName: 'Interface',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5V3.5h4l1.5 2H14v7H2z"/><path class="folder-tab" d="M2 12.5l1.5-6h11l-1.5 6z"/></svg>`,
+    css: `.folder-tab { transform-origin: center; transition: transform 260ms ease; }
+    .group:hover .folder-tab { transform: translateY(-1px) rotate(-4deg); }`
+  },
+  {
+    id: 'artifacts',
+    name: 'Layers',
+    type: 'core',
+    typeName: 'Interface',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 6 3.5L14 8 M2 10.5 8 14l6-3.5"/><path class="layers-top" d="m8 2 6 3.5L8 9 2 5.5z"/></svg>`,
+    css: `.layers-top { transform-origin: center; transition: transform 260ms ease; }
+    .group:hover .layers-top { transform: translateY(-1.5px); }`
+  },
+  {
+    id: 'scheduled',
+    name: 'Clock',
+    type: 'core',
+    typeName: 'Turning hands',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"></circle><line class="clock-hand-hour" x1="8" y1="8" x2="10" y2="9"></line><line class="clock-hand-min" x1="8" y1="8" x2="8" y2="5.5"></line></svg>`,
+    css: `.clock-hand-hour, .clock-hand-min {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    transition: transform 600ms cubic-bezier(0.3, 0.9, 0.4, 1);
+  }
+  .group:hover .clock-hand-hour, .icon-card:hover .clock-hand-hour, .chat-preview-stage:hover .clock-hand-hour, .workbench-stage:hover .clock-hand-hour { transform: rotate(30deg); }
+  .group:hover .clock-hand-min,  .icon-card:hover .clock-hand-min,  .chat-preview-stage:hover .clock-hand-min,  .workbench-stage:hover .clock-hand-min  { transform: rotate(390deg); }`
+  },
+  {
+    id: 'customize',
+    name: 'Sliders',
+    type: 'core',
+    typeName: 'Interface',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12 M2 11h12"/><g class="sliders-knob" fill="currentColor"><circle cx="6" cy="5" r="1.7"/><circle cx="10" cy="11" r="1.7"/></g></svg>`,
+    css: `.sliders-knob { transform-origin: center; transition: transform 260ms ease; }
+    .group:hover .sliders-knob { transform: translateX(1.5px); }`
+  },
+  {
+    id: 'bucket',
+    name: 'Bucket',
+    type: 'vector',
+    typeName: 'Swinging handle',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path class="bucket-handle" d="M3.5 6 C3.5 2.8 12.5 2.8 12.5 6"></path><path d="M3 5.5h10"></path><path d="M4.2 5.5l1 6.6c.1.8.7 1.4 1.5 1.4h2.6c.8 0 1.4-.6 1.5-1.4l1-6.6"></path><path class="bucket-plus" d="M6.5 9.5h3 M8 8v3"></path></svg>`,
+    css: `.bucket-handle {
+    transform-box: view-box;
+    transform-origin: 8px 6px;
+    transition: transform 400ms cubic-bezier(0.3, 0.9, 0.4, 1);
+  }
+  .group:hover .bucket-handle, .icon-card:hover .bucket-handle, .chat-preview-stage:hover .bucket-handle, .workbench-stage:hover .bucket-handle {
+    transform: rotate(-18deg);
+  }
+  .bucket-plus {
+    transform-box: view-box;
+    transform-origin: 8px 9.5px;
+    transition: transform 300ms cubic-bezier(0.3, 0.9, 0.4, 1);
+  }
+  .group:hover .bucket-plus, .icon-card:hover .bucket-plus, .chat-preview-stage:hover .bucket-plus, .workbench-stage:hover .bucket-plus {
+    transform: rotate(90deg);
+  }`
+  },
+  {
+    id: 'cow',
+    name: 'Clover the Cow',
+    type: 'vector',
+    typeName: 'Twitching ears',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><g class="cow-head"><path d="M4.8 4.2C4.2 2.6 3.2 2.2 2.5 2.5C2.4 3.6 3.4 4.4 4.2 4.8"></path><path d="M11.2 4.2C11.8 2.6 12.8 2.2 13.5 2.5C13.6 3.6 12.6 4.4 11.8 4.8"></path><path class="cow-ear-l" d="M4 5.8C2 5.5 1 7 2.2 8.2C3.4 7.8 3.8 6.8 4 5.8Z"></path><path class="cow-ear-r" d="M12 5.8C14 5.5 15 7 13.8 8.2C12.6 7.8 12.2 6.8 12 5.8Z"></path><path d="M4.2 4.8H11.8C12.6 4.8 13.2 5.5 13.2 6.4V9.2C13.2 9.5 13 9.8 12.8 10H3.2C3 9.8 2.8 9.5 2.8 9.2V6.4C2.8 5.5 3.4 4.8 4.2 4.8Z"></path><path d="M7.8 4.8C7.8 6.2 9.4 6.8 10.8 6.2C11.6 5.8 12.2 6.2 12.8 6.8" stroke-width="0.8" stroke-dasharray="0.2 0"></path><circle cx="5.2" cy="7.2" r="0.75" fill="currentColor"></circle><circle cx="10.8" cy="7.2" r="0.75" fill="currentColor"></circle><g class="cow-snout"><rect x="3" y="9.2" width="10" height="4.5" rx="2.2"></rect><line x1="5.8" y1="11.2" x2="5.8" y2="12" stroke-width="1.1"></line><line x1="10.2" y1="11.2" x2="10.2" y2="12" stroke-width="1.1"></line></g></g></svg>`,
+    css: `.cow-head, .cow-ear-l, .cow-ear-r, .cow-snout {
+    transform-box: view-box;
+    will-change: transform;
+  }
+  .cow-head {
+    transform-origin: 8px 13px;
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cow-ear-l {
+    transform-origin: 4px 5.8px;
+    transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cow-ear-r {
+    transform-origin: 12px 5.8px;
+    transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cow-snout {
+    transform-origin: 8px 11.2px;
+    transition: transform 300ms ease;
+  }
+  .group:hover .cow-head, .icon-card:hover .cow-head, .chat-preview-stage:hover .cow-head, .workbench-stage:hover .cow-head {
+    animation: cow-head-bob 600ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .group:hover .cow-ear-l, .icon-card:hover .cow-ear-l, .chat-preview-stage:hover .cow-ear-l, .workbench-stage:hover .cow-ear-l {
+    animation: cow-ear-twitch-l 700ms ease-out forwards;
+  }
+  .group:hover .cow-ear-r, .icon-card:hover .cow-ear-r, .chat-preview-stage:hover .cow-ear-r, .workbench-stage:hover .cow-ear-r {
+    animation: cow-ear-twitch-r 700ms ease-out forwards;
+  }
+  .group:hover .cow-snout, .icon-card:hover .cow-snout, .chat-preview-stage:hover .cow-snout, .workbench-stage:hover .cow-snout {
+    animation: cow-chew 1.2s ease-in-out 300ms infinite;
+  }
+  @keyframes cow-head-bob {
+    0%   { transform: translateY(0) rotate(0deg); }
+    35%  { transform: translateY(-0.8px) rotate(-3deg); }
+    70%  { transform: translateY(0.2px) rotate(1.5deg); }
+    100% { transform: translateY(-0.3px) rotate(0deg); }
+  }
+  @keyframes cow-ear-twitch-l {
+    0%   { transform: rotate(0deg); }
+    20%  { transform: rotate(-24deg); }
+    45%  { transform: rotate(-8deg); }
+    70%  { transform: rotate(-20deg); }
+    100% { transform: rotate(-14deg); }
+  }
+  @keyframes cow-ear-twitch-r {
+    0%   { transform: rotate(0deg); }
+    20%  { transform: rotate(24deg); }
+    45%  { transform: rotate(8deg); }
+    70%  { transform: rotate(20deg); }
+    100% { transform: rotate(14deg); }
+  }
+  @keyframes cow-chew {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(0.6px) scaleX(1.02); }
+    75%      { transform: translateX(-0.6px) scaleX(1.02); }
+  }`
+  },
+  {
+    id: 'sun',
+    name: 'Sun',
+    type: 'vector',
+    typeName: 'Solar Vector',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle class="sun-core" cx="8" cy="8" r="3"></circle><path class="sun-rays" d="M8 1.4v2.2 M8 12.4v2.2 M1.4 8h2.2 M12.4 8h2.2 M11.1 4.9l1.6-1.6 M11.1 11.1l1.6 1.6 M4.9 11.1l-1.6 1.6 M4.9 4.9l-1.6-1.6"></path></svg>`,
+    css: `.sun-rays {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    transition: transform 600ms cubic-bezier(0.3, 0.9, 0.4, 1);
+  }
+  .sun-core {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    transition: transform 300ms ease;
+  }
+  .group:hover .sun-rays, .icon-card:hover .sun-rays, .chat-preview-stage:hover .sun-rays, .workbench-stage:hover .sun-rays {
+    transform: rotate(45deg);
+  }
+  .group:hover .sun-core, .icon-card:hover .sun-core, .chat-preview-stage:hover .sun-core, .workbench-stage:hover .sun-core {
+    transform: scale(1.08);
+  }`
+  },
+  {
+    id: 'moon',
+    name: 'Moon',
+    type: 'vector',
+    typeName: 'Lunar Vector',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path class="moon-body" d="M12.2 9.8A5.5 5.5 0 1 1 6.2 3.8a4.3 4.3 0 0 0 6 6z"></path><path class="moon-star moon-star-1" d="M12 2.5v2 M11 3.5h2" stroke-width="0.9"></path><circle class="moon-star moon-star-2" cx="13.5" cy="6.5" r="0.5" fill="currentColor"></circle></svg>`,
+    css: `.moon-body {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .moon-star-1 {
+    transform-box: view-box;
+    transform-origin: 12px 3.5px;
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms ease;
+    opacity: 0.7;
+  }
+  .moon-star-2 {
+    transform-box: view-box;
+    transform-origin: 13.5px 6.5px;
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1) 100ms, opacity 300ms ease;
+    opacity: 0.5;
+  }
+  .group:hover .moon-body, .icon-card:hover .moon-body, .chat-preview-stage:hover .moon-body, .workbench-stage:hover .moon-body {
+    transform: rotate(-16deg);
+  }
+  .group:hover .moon-star-1, .icon-card:hover .moon-star-1, .chat-preview-stage:hover .moon-star-1, .workbench-stage:hover .moon-star-1 {
+    transform: scale(1.25) rotate(45deg);
+    opacity: 1;
+  }
+  .group:hover .moon-star-2, .icon-card:hover .moon-star-2, .chat-preview-stage:hover .moon-star-2, .workbench-stage:hover .moon-star-2 {
+    transform: scale(1.4);
+    opacity: 1;
+  }`
+  },
+  {
+    id: 'wait',
+    name: 'Hourglass',
+    type: 'vector',
+    typeName: 'Hourglass Vector',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 2.5h9.6 M3.2 13.5h9.6"></path><path d="M4 2.5C4 6 7.2 7.5 8 8C8.8 7.5 12 6 12 2.5"></path><path d="M4 13.5C4 10 7.2 8.5 8 8C8.8 8.5 12 10 12 13.5"></path><path class="sand-upper" d="M4.4 3.5C4.4 5.8 7 7.2 8 7.6C9 7.2 11.6 5.8 11.6 3.5Z" fill="currentColor" stroke="none"></path><line class="sand-stream" x1="8" y1="7.6" x2="8" y2="12.8" stroke="currentColor" stroke-width="1"></line><path class="sand-lower" d="M4.4 12.8C4.4 10.5 7 9.1 8 8.4C9 9.1 11.6 10.5 11.6 12.8Z" fill="currentColor" stroke="none"></path></svg>`,
+    css: `.sand-upper, .sand-lower, .sand-stream {
+    transform-box: view-box;
+    will-change: transform, opacity;
+  }
+  .sand-upper {
+    transform-origin: 8px 7.6px;
+    transform: scaleY(1);
+    opacity: 1;
+    transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1), opacity 400ms ease;
+  }
+  .sand-lower {
+    transform-origin: 8px 12.8px;
+    transform: scaleY(0);
+    opacity: 0;
+    transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1) 80ms, opacity 350ms ease 80ms;
+  }
+  .sand-stream {
+    opacity: 0;
+    stroke-dasharray: 6;
+    stroke-dashoffset: 6;
+    transition: opacity 150ms ease;
+  }
+  .group:hover .sand-upper, .icon-card:hover .sand-upper, .chat-preview-stage:hover .sand-upper, .workbench-stage:hover .sand-upper {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  .group:hover .sand-lower, .icon-card:hover .sand-lower, .chat-preview-stage:hover .sand-lower, .workbench-stage:hover .sand-lower {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  .group:hover .sand-stream, .icon-card:hover .sand-stream, .chat-preview-stage:hover .sand-stream, .workbench-stage:hover .sand-stream {
+    animation: sand-stream-fall 550ms ease-out forwards;
+  }
+  @keyframes sand-stream-fall {
+    0%   { opacity: 0; stroke-dashoffset: 6; }
+    20%  { opacity: 1; stroke-dashoffset: 0; }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
+  }`
+  }
+];
+
+let activeFilter = 'all';
+let searchQuery = '';
+
+// HIGHLIGHT ACTIVE ICON IN WORKBENCH STAGE
+function highlightStage(id) {
+  const item = iconRegistry.find(x => x.id === id);
+  if (!item) return;
+  document.getElementById('stage-icon-preview').innerHTML = item.svg;
+  document.getElementById('stage-icon-name').textContent = item.name;
+}
+
+// RENDER GALLERY WITH FILTERING & SEARCH
+function renderGallery() {
+  const grid = document.getElementById('showcase-grid');
+  grid.innerHTML = '';
+
+  const filtered = iconRegistry.filter(icon => {
+    const matchesFilter = activeFilter === 'all' || icon.type === activeFilter;
+    const matchesSearch = !searchQuery || icon.name.toLowerCase().includes(searchQuery.toLowerCase()) || icon.typeName.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesFilter && matchesSearch;
+  });
+
+  if (!filtered.length) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-gallery';
+    empty.textContent = searchQuery ? 'No matching icons. Try another name.' : 'Create an icon in the maker to see it here.';
+    grid.appendChild(empty);
+  }
+  filtered.forEach(icon => {
+    const card = document.createElement('div');
+    card.className = 'icon-card group';
+    card.onmouseenter = () => highlightStage(icon.id);
+    card.innerHTML = `
+      <div class="icon-card-preview">
+        ${icon.svg}
+      </div>
+      <div class="icon-card-info">
+        <div class="icon-card-name">${escapeHtml(icon.name)}</div>
+        <div class="icon-card-type">${escapeHtml(icon.typeName)}</div>
+      </div>
+      <div class="icon-card-actions">
+        <button class="icon-card-btn" onclick="copyIconCode('${icon.id}')">
+          <!-- Animated Custom Copy Icon -->
+          <svg class="copy-icon-svg" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect class="copy-base-sheet" x="5" y="5" width="8" height="8" rx="1.5"/>
+            <path class="copy-top-sheet" d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11"/>
+          </svg>
+          Copy SVG + CSS
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('total-count').textContent = iconRegistry.length;
+}
+
+// COPY CODE BUNDLE
+async function copyIconCode(id) {
+  const item = iconRegistry.find(x => x.id === id);
+  if (!item) return;
+
+  const bundle = `<span role="img" aria-label="${escapeHtml(item.name)}" class="glyphhop-icon group">
+  ${item.svg}
+</span>
+
+<style>
+.glyphhop-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
+@media (prefers-reduced-motion: no-preference) {
+${item.css}
+}
+</style>`;
+  try {
+    await navigator.clipboard.writeText(bundle);
+    showToast(`Copied ${item.name} SVG and CSS`);
+  } catch {
+    const dialog = document.getElementById('copy-dialog');
+    const source = document.getElementById('copy-source');
+    source.value = bundle;
+    dialog.showModal();
+    source.focus();
+    source.select();
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// INJECT NEW ICON LIVE
+function addIconToDock(iconObj) {
+  const dock = document.getElementById('main-nav-dock');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.onclick = () => highlightStage(iconObj.id);
+  button.onfocus = () => highlightStage(iconObj.id);
+  button.title = iconObj.name;
+  button.setAttribute('aria-label', iconObj.name);
+  button.className = 'group';
+  button.setAttribute('data-icon-id', iconObj.id);
+  button.onmouseenter = () => highlightStage(iconObj.id);
+  button.innerHTML = iconObj.svg;
+  dock.appendChild(button);
+}
+
+function injectNewIcon(iconObj) {
+  iconRegistry.push(iconObj);
+  addIconToDock(iconObj);
+  const styleTag = document.getElementById('dynamic-icon-styles');
+  styleTag.append('\n' + iconObj.css);
+
+  highlightStage(iconObj.id);
+  renderGallery();
+}
+
+// Model responses describe geometry and motion. Only the studio builds markup and CSS.
+const SYSTEM_PROMPT = `Design a 16 by 16 animated SVG icon for the user's request. Return a single JSON object.
+For unrelated requests return {"is_icon_query":false,"message":"Ask me to design an icon."}.
+For an icon return {"is_icon_query":true,"name":"Bell","description":"The bell tilts on hover.","paths":[{"d":"M3 11 Q5 10 5 6 Q5 2 8 2 Q11 2 11 6 Q11 10 13 11 Z","rotate":15},{"d":"M7 13 Q8 15 9 13"}]}.
+Use 1 to 32 SVG paths, with standard SVG path data in d. Use current-color outlines by default.
+Any path can include solid (boolean for a filled shape), x and y (hover translations in viewBox units),
+rotate (degrees) and scale (number). Choose at least one moving part appropriate to the request.
+Return the JSON only.`;
+
+const providers = {
+  openai: { name: 'OpenAI', endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4.1-mini' },
+  anthropic: { name: 'Anthropic', endpoint: 'https://api.anthropic.com/v1/messages', model: 'claude-haiku-4-5', protocol: 'messages' },
+  deepseek: { name: 'DeepSeek', endpoint: 'https://api.deepseek.com/chat/completions', model: 'deepseek-flash' },
+  gemini: { name: 'Google Gemini', endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', model: '' },
+  openrouter: { name: 'OpenRouter', endpoint: 'https://openrouter.ai/api/v1/chat/completions', model: '' },
+  custom: { name: 'Custom endpoint', endpoint: '', model: '' }
+};
+const connections = new Map();
+let activeProvider = 'openai';
+
+
+function parseIconDesign(raw, id) {
+  let design;
+  try {
+    design = JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$/gi, ''));
+  } catch {
+    throw new Error('The model returned an unreadable design. Try a shorter description or a different model.');
+  }
+  if (design?.is_icon_query === false) {
+    return { is_icon_query: false, message: String(design.message || 'Describe an icon and its motion.').slice(0, 300) };
+  }
+  if (typeof design?.name !== 'string' || !Array.isArray(design.paths) || !design.paths.length || design.paths.length > 32) {
+    throw new Error('The model returned an incomplete design. Try generating again.');
+  }
+
+  const paths = [];
+  const rules = [];
+  const bounded = (value, fallback, min, max) => Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
+  for (const [i, path] of design.paths.entries()) {
+    if (typeof path?.d !== 'string' || path.d.length > 4096 || !/^\s*[Mm][MmLlHhVvCcSsQqTtAaZz0-9eE.,+\s-]+$/.test(path.d)) {
+      throw new Error('The model returned invalid path data. Try generating the icon again.');
+    }
+    const part = id + '-p' + i;
+    paths.push(`<path class="${part}" d="${path.d}"${path.solid === true ? ' fill="currentColor"' : ''}/>`);
+    const x = bounded(path.x, 0, -16, 16);
+    const y = bounded(path.y, 0, -16, 16);
+    const angle = bounded(path.rotate, 0, -360, 360);
+    const scale = bounded(path.scale, 1, 0.1, 4);
+    if (x || y || angle || scale !== 1) {
+      rules.push(`.${part} { transform-box: fill-box; transform-origin: center; transition: transform 360ms ease; }
+:is(.group, .chat-preview-stage):hover .${part} { transform: translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale}); }`);
+    }
+  }
+  if (!rules.length) {
+    rules.push(`.${id} { transition: transform 240ms ease; }
+:is(.group, .chat-preview-stage):hover .${id} { transform: translateY(-1px); }`);
+  }
+  return {
+    is_icon_query: true,
+    name: design.name.slice(0, 80) || 'Custom icon',
+    description: typeof design.description === 'string' ? design.description.slice(0, 300) : '',
+    typeName: 'Custom SVG',
+    svg: `<svg class="${id}" viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">${paths.join('')}</svg>`,
+    css: rules.join('\n')
+  };
+}
+
+async function requestModel(config, instructions, prompt, signal) {
+  const headers = { 'Content-Type': 'application/json' };
+  const body = { model: config.model, messages: [{ role: 'user', content: prompt }] };
+  if (config.protocol === 'messages') {
+    if (config.key) headers['x-api-key'] = config.key;
+    headers['anthropic-version'] = '2023-06-01';
+    headers['anthropic-dangerous-direct-browser-access'] = 'true';
+    body.max_tokens = 2048;
+    body.system = instructions;
+  } else {
+    if (config.key) headers.Authorization = 'Bearer ' + config.key;
+    body.messages.unshift({ role: 'system', content: instructions });
+  }
+
+  let response;
+  try {
+    response = await fetch(config.endpoint, {
+      method: 'POST', headers, body: JSON.stringify(body), redirect: 'error',
+      credentials: 'omit', referrerPolicy: 'no-referrer', signal
+    });
+  } catch (err) {
+    if (signal.aborted) throw new Error('The request stopped. Try the connection again.');
+    throw new Error('Could not reach the endpoint. Check its URL and whether it allows requests from this site (CORS).');
+  }
+  if (!response.ok) {
+    const hints = {
+      400: 'Check the model ID and API format.', 401: 'Check the API key.',
+      403: 'Check key permissions and model access.', 404: 'Check the endpoint and model ID.',
+      429: 'Check your quota or try again later.'
+    };
+    throw new Error(`Provider returned HTTP ${response.status}. ${hints[response.status] || 'Check your provider dashboard.'}`);
+  }
+  const data = await response.json().catch(() => null);
+  const result = config.protocol === 'messages'
+    ? data?.content?.find?.(part => part.type === 'text')?.text
+    : data?.choices?.[0]?.message?.content;
+  if (typeof result !== 'string' || !result.trim()) {
+    throw new Error('The endpoint returned no model text. Check its API format and model ID.');
+  }
+  return result;
+}
+
+async function callAI(prompt, mode, id) {
+  if (mode === 'preset') return simulateIconGeneration(prompt);
+  const config = connections.get(activeProvider);
+  if (!config) throw new Error('Connect a provider to generate a custom icon.');
+  const raw = await requestModel(config, SYSTEM_PROMPT, prompt, AbortSignal.timeout(90000));
+  return parseIconDesign(raw, id);
+}
+
+// Built-in motion presets
+function simulateIconGeneration(prompt) {
+  const p = prompt.toLowerCase();
+  
+  const nonIconKeywords = ['weather', 'capital of', 'joke', 'poem', 'essay', 'code python', 'math', 'who are you', 'how are you', 'meaning of life'];
+  if (nonIconKeywords.some(kw => p.includes(kw)) && !p.includes('icon')) {
+    return {
+      is_icon_query: false,
+      message: 'I am specifically tailored for creating and animating vector icons. Please ask me to generate or customize an icon (e.g., a coffee mug, rocket, notification bell, or lightning bolt)!'
+    };
+  }
+
+  if (p.includes('coffee') || p.includes('mug') || /\btea\b/.test(p) || p.includes('cup')) {
+    return {
+      is_icon_query: true,
+      name: 'Coffee Mug',
+      typeName: 'Beverage Vector',
+      description: 'Coffee cup with dual rising steam lines animated on hover.',
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full coffee-icon"><path d="M3 5h8v5.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5z"/><path d="M11 6.5h1.5a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1-1.5 1.5H11"/><path class="steam-line steam-1" d="M5 3.5C5 2.5 6 2.5 6 1.5"/><path class="steam-line steam-2" d="M9 3.5C9 2.5 10 2.5 10 1.5"/></svg>`,
+      css: `.coffee-icon .steam-line { transform-box: view-box; transition: transform 500ms ease, opacity 500ms ease; opacity: 0.6; }\n.group:hover .coffee-icon .steam-1, .icon-card:hover .coffee-icon .steam-1, .chat-preview-stage:hover .coffee-icon .steam-1, .workbench-stage:hover .coffee-icon .steam-1 { animation: steam-rise 800ms ease-out infinite; }\n.group:hover .coffee-icon .steam-2, .icon-card:hover .coffee-icon .steam-2, .chat-preview-stage:hover .coffee-icon .steam-2, .workbench-stage:hover .coffee-icon .steam-2 { animation: steam-rise 800ms ease-out 250ms infinite; }\n@keyframes steam-rise { 0% { transform: translateY(0); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(-2px); opacity: 0; } }`
+    };
+  }
+  if (p.includes('rocket') || p.includes('launch') || p.includes('space') || p.includes('ship')) {
+    return {
+      is_icon_query: true,
+      name: 'Rocket',
+      typeName: 'Space Vector',
+      description: 'Sleek rocket with hull lift and pulsing rocket flame animation.',
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full rocket-icon"><g class="rocket-hull"><path d="M8 1.5c-3 3-3 7-3 8.5h6c0-1.5 0-5.5-3-8.5z"/><circle cx="8" cy="6" r="1" fill="currentColor"/><path d="M5 10L3 12v1.5h2.5L7 12"/><path d="M11 10l2 2v1.5h-2.5L9 12"/></g><path class="rocket-flame" d="M6.8 10L8 13.5L9.2 10" stroke-width="1"/></svg>`,
+      css: `.rocket-hull, .rocket-flame { transform-box: view-box; transform-origin: 8px 8px; transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1); }\n.group:hover .rocket-hull, .icon-card:hover .rocket-hull, .chat-preview-stage:hover .rocket-hull, .workbench-stage:hover .rocket-hull { transform: translateY(-1.2px) scale(1.04); }\n.group:hover .rocket-flame, .icon-card:hover .rocket-flame, .chat-preview-stage:hover .rocket-flame, .workbench-stage:hover .rocket-flame { animation: rocket-blast 250ms ease-in-out infinite alternate; }\n@keyframes rocket-blast { from { transform: scaleY(0.7); opacity: 0.7; } to { transform: scaleY(1.4); opacity: 1; } }`
+    };
+  }
+  if (p.includes('bell') || p.includes('notify') || p.includes('alert') || /\bring\b/.test(p)) {
+    return {
+      is_icon_query: true,
+      name: 'Notification Bell',
+      typeName: 'Alert Vector',
+      description: 'Notification bell with a snappy side-to-side swing on hover.',
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full bell-icon"><g class="bell-body"><path d="M8 2a4.5 4.5 0 0 0-4.5 4.5c0 3-1.5 4-1.5 4.5h12c0-.5-1.5-1.5-1.5-4.5A4.5 4.5 0 0 0 8 2z"/><circle class="bell-clapper" cx="8" cy="13.2" r="0.8" fill="currentColor"/></g></svg>`,
+      css: `.bell-body { transform-box: view-box; transform-origin: 8px 2px; }\n.group:hover .bell-body, .icon-card:hover .bell-body, .chat-preview-stage:hover .bell-body, .workbench-stage:hover .bell-body { animation: bell-ring 600ms ease-in-out forwards; }\n@keyframes bell-ring { 0% { transform: rotate(0deg); } 20% { transform: rotate(-18deg); } 40% { transform: rotate(18deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(10deg); } 100% { transform: rotate(0deg); } }`
+    };
+  }
+  if (p.includes('heart') || p.includes('love') || p.includes('like') || p.includes('favorite')) {
+    return {
+      is_icon_query: true,
+      name: 'Heart',
+      typeName: 'Symbol Vector',
+      description: 'Heart icon with a rhythmic dual-beat pulse and fill transition.',
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full heart-icon"><path class="heart-shape" d="M8 13.5l-5.3-5.3a3.3 3.3 0 0 1 0-4.7 3.3 3.3 0 0 1 4.7 0L8 4.1l.6-.6a3.3 3.3 0 0 1 4.7 0 3.3 3.3 0 0 1 0 4.7L8 13.5z"/></svg>`,
+      css: `.heart-shape { transform-box: view-box; transform-origin: 8px 8px; }\n.group:hover .heart-shape, .icon-card:hover .heart-shape, .chat-preview-stage:hover .heart-shape, .workbench-stage:hover .heart-shape { animation: heart-beat 800ms cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }\n@keyframes heart-beat { 0% { transform: scale(1); } 14% { transform: scale(1.18); fill: currentColor; } 28% { transform: scale(1); } 42% { transform: scale(1.12); fill: currentColor; } 70% { transform: scale(1); fill: none; } }`
+    };
+  }
+  if (p.includes('bulb') || (!p.includes('lightning') && p.includes('light')) || p.includes('idea') || p.includes('lamp')) {
+    return {
+      is_icon_query: true,
+      name: 'Lightbulb',
+      typeName: 'Idea Vector',
+      description: 'Lightbulb glowing warm terracotta with radiating sparks on hover.',
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full bulb-icon"><path class="bulb-glass" d="M8 2a4 4 0 0 0-4 4c0 1.7 1 2.8 1.5 3.5h5C11 8.8 12 7.7 12 6a4 4 0 0 0-4-4z"/><path d="M6 11.5h4 M6.8 13h2.4"/><path class="bulb-glow glow-1" d="M8 0.5v1" stroke-width="0.9"/><path class="bulb-glow glow-2" d="M2 3l.8.8" stroke-width="0.9"/><path class="bulb-glow glow-3" d="M14 3l-.8.8" stroke-width="0.9"/></svg>`,
+      css: `.bulb-glass, .bulb-glow { transform-box: view-box; transform-origin: 8px 6px; transition: all 300ms ease; }\n.bulb-glow { opacity: 0; transform: scale(0.6); }\n.group:hover .bulb-glass, .icon-card:hover .bulb-glass, .chat-preview-stage:hover .bulb-glass, .workbench-stage:hover .bulb-glass { stroke: #d9653b; fill: rgba(217, 101, 59, 0.12); transform: scale(1.05); }\n.group:hover .bulb-glow, .icon-card:hover .bulb-glow, .chat-preview-stage:hover .bulb-glow, .workbench-stage:hover .bulb-glow { opacity: 1; transform: scale(1.1); stroke: #d9653b; }`
+    };
+  }
+
+  if (!/bolt|lightning|power|energy/.test(p)) {
+    return { is_icon_query: false, message: 'Try a coffee cup, rocket, bell, heart, lightbulb, or lightning bolt preset. For another idea, choose Connect API.' };
+  }
+  return {
+    is_icon_query: true,
+    name: 'Lightning Bolt',
+    typeName: 'Power Vector',
+    description: 'Dynamic lightning bolt with energy charge expansion and spark flash on hover.',
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full bolt-icon"><path class="bolt-path" d="M8.5 1.5L3.5 9h4.5L7.5 14.5L12.5 7H8z"/></svg>`,
+    css: `.bolt-path { transform-box: view-box; transform-origin: 8px 8px; transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }\n.group:hover .bolt-path, .icon-card:hover .bolt-path, .chat-preview-stage:hover .bolt-path, .workbench-stage:hover .bolt-path { transform: scale(1.12); stroke: #d9653b; fill: rgba(217, 101, 59, 0.15); }`
+  };
+}
+
+// UI CHAT MANAGEMENT
+async function handleUserMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || document.getElementById('btn-send').disabled) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+
+  appendMessage('user', `<p>${escapeHtml(text)}</p>`);
+
+  const btnSend = document.getElementById('btn-send');
+  btnSend.disabled = true;
+
+  const loadingId = 'loading-' + Date.now();
+  appendMessage('assistant', `<p style="color:var(--cds-text-muted); font-style:italic;">Preparing your icon…</p>`, loadingId);
+
+  const mode = document.getElementById('model-select').value;
+  const iconId = 'gh-' + Array.from(crypto.getRandomValues(new Uint32Array(2)), n => n.toString(36)).join('-');
+
+  try {
+    const res = await callAI(text, mode, iconId);
+    const loadingElem = document.getElementById(loadingId);
+    if (loadingElem) loadingElem.remove();
+
+    if (!res.is_icon_query) {
+      appendMessage('assistant', `<p>${escapeHtml(res.message || 'I only create and animate vector icons. Try asking for an icon concept!')}</p>`);
+    } else {
+      const newIcon = {
+        id: iconId,
+        name: res.name || 'Custom Icon',
+        type: 'ai',
+        typeName: res.typeName || 'AI Vector',
+        svg: res.svg,
+        css: res.css
+      };
+
+      injectNewIcon(newIcon);
+
+      const bubbleHtml = `
+        <p>✨ Created <strong>${escapeHtml(newIcon.name)}</strong>!</p>
+        <p style="font-size:12px; color:var(--cds-text-secondary);">${escapeHtml(res.description || 'Interactive vector icon with custom micro-animation.')}</p>
+        
+        <div class="chat-icon-card">
+          <div class="chat-icon-header">
+            <div class="chat-icon-title">
+              <h4>${escapeHtml(newIcon.name)}</h4>
+              <span class="chat-icon-badge">${escapeHtml(newIcon.typeName)}</span>
+            </div>
+          </div>
+
+          <!-- Interactive Spotlight Canvas Box -->
+          <div class="chat-preview-stage" title="Hover over this stage to preview the micro-interaction">
+            <div class="chat-preview-icon-wrapper">
+              ${newIcon.svg}
+            </div>
+            <span class="chat-preview-hint">✦ Hover to test animation</span>
+          </div>
+          
+          <!-- Code Drawer -->
+          <div class="code-drawer" id="drawer-${iconId}">
+            <div class="code-drawer-toggle" onclick="toggleDrawer('${iconId}')">
+              <span>‹/› View Generated SVG & CSS</span>
+              <span id="drawer-arrow-${iconId}">▼</span>
+            </div>
+            <div class="code-drawer-content">${escapeHtml(newIcon.svg + '\n\n<style>\n' + newIcon.css + '\n</style>')}</div>
+          </div>
+
+          <div class="chat-icon-actions">
+            <button class="btn-action primary" onclick="copyIconCode('${iconId}')">
+              <svg class="copy-icon-svg" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect class="copy-base-sheet" x="5" y="5" width="8" height="8" rx="1.5"/>
+                <path class="copy-top-sheet" d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11"/>
+              </svg>
+              Copy SVG + CSS
+            </button>
+          </div>
+        </div>
+      `;
+      appendMessage('assistant', bubbleHtml);
+    }
+  } catch (err) {
+    const loadingElem = document.getElementById(loadingId);
+    if (loadingElem) loadingElem.remove();
+    appendMessage('assistant', `<p style="color:#d63031;">Generation failed: ${escapeHtml(err.message)}</p><p style="font-size:11.5px; color:var(--cds-text-muted);">Open Connect API to review your connection.</p>`);
+  } finally {
+    btnSend.disabled = false;
+  }
+}
+
+function toggleDrawer(id) {
+  const d = document.getElementById('drawer-' + id);
+  const arr = document.getElementById('drawer-arrow-' + id);
+  if (d.classList.contains('open')) {
+    d.classList.remove('open');
+    arr.textContent = '▼';
+  } else {
+    d.classList.add('open');
+    arr.textContent = '▲';
+  }
+}
+
+function appendMessage(role, html, id = null) {
+  const container = document.getElementById('chat-messages');
+  const row = document.createElement('div');
+  row.className = `msg-row ${role}`;
+  if (id) row.id = id;
+  
+  const avatar = role === 'assistant' ? `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 2v12 M2 8h12 M4 4l8 8 M12 4l-8 8"/></svg>` : 'You';
+  row.innerHTML = `
+    <div class="msg-avatar">${avatar}</div>
+    <div class="msg-body">
+      <div class="msg-bubble">${html}</div>
+    </div>
+  `;
+  container.appendChild(row);
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendQuickPrompt(promptText) {
+  if (document.getElementById('btn-send').disabled) return;
+  document.getElementById('chat-input').value = promptText;
+  handleUserMessage();
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function initKeyModal() {
+  const modal = document.getElementById('api-key-modal');
+  const form = document.getElementById('connection-form');
+  const provider = document.getElementById('provider');
+  const endpoint = document.getElementById('endpoint');
+  const protocol = document.getElementById('protocol');
+  const model = document.getElementById('model');
+  const key = document.getElementById('api-key');
+  const mode = document.getElementById('model-select');
+  const test = document.getElementById('btn-test-keys');
+  const feedback = document.getElementById('connection-feedback');
+  let pendingTest;
+
+  for (const [id, preset] of Object.entries(providers)) provider.add(new Option(preset.name, id));
+
+  // Move connections from the previous version into tab memory on first use.
+  for (const id of ['anthropic', 'openai', 'deepseek']) {
+    try {
+      const oldKey = localStorage.getItem('key_' + id);
+      if (oldKey) {
+        connections.set(id, { ...providers[id], key: oldKey });
+        localStorage.removeItem('key_' + id);
+      }
+    } catch { /* Browser storage can be disabled. New connections use memory. */ }
+  }
+
+  function setFeedback(message, error = false) {
+    feedback.textContent = message;
+    feedback.dataset.error = String(error);
+  }
+
+  function updateMode() {
+    const live = mode.value === 'live';
+    mode.options[1].textContent = connections.has(activeProvider) ? providers[activeProvider].name : 'My provider';
+    document.getElementById('key-status-dot').classList.toggle('active', live);
+    document.getElementById('chat-input').placeholder = live ? 'Describe an icon and how it should move…' : 'Try a bell, rocket, or coffee cup…';
+  }
+
+  function resetTest() {
+    pendingTest?.abort();
+    pendingTest = null;
+    test.disabled = false;
+    setFeedback('');
+  }
+
+  function loadFields() {
+    resetTest();
+    const custom = provider.value === 'custom';
+    const config = connections.get(provider.value) || providers[provider.value];
+    endpoint.value = config.endpoint;
+    endpoint.readOnly = !custom;
+    protocol.value = config.protocol || 'chat';
+    document.getElementById('protocol-field').hidden = !custom;
+    document.getElementById('endpoint-hint').hidden = !custom;
+    model.value = config.model;
+    key.value = config.key || '';
+    key.required = !custom;
+    key.placeholder = custom ? 'Optional for endpoints without authentication' : 'Paste your provider key';
+  }
+
+  function readFields() {
+    const url = new URL(endpoint.value.trim());
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+    if (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) {
+      throw new Error('Use an HTTPS endpoint, or HTTP on localhost.');
+    }
+    if (url.username || url.password || url.hash) throw new Error('Use a plain endpoint URL and put credentials in the API key field.');
+    if (!model.value.trim() || (key.required && !key.value.trim())) throw new Error('Enter a model ID and provider key.');
+    return { endpoint: url.href, protocol: protocol.value, model: model.value.trim(), key: key.value.trim() };
+  }
+
+  function openSettings() {
+    provider.value = activeProvider;
+    loadFields();
+    modal.showModal();
+  }
+
+  document.getElementById('btn-open-keys').onclick = openSettings;
+  document.getElementById('btn-close-modal').onclick = () => modal.close();
+  modal.addEventListener('close', () => { resetTest(); key.value = ''; });
+  provider.onchange = loadFields;
+  endpoint.addEventListener('input', () => { key.value = ''; });
+  form.addEventListener('input', resetTest);
+  mode.onchange = () => {
+    if (mode.value === 'live' && !connections.has(activeProvider)) {
+      mode.value = 'preset';
+      openSettings();
+    }
+    updateMode();
+  };
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    try {
+      const config = readFields();
+      activeProvider = provider.value;
+      connections.set(activeProvider, config);
+      mode.value = 'live';
+      updateMode();
+      modal.close();
+      showToast('Using ' + providers[activeProvider].name + ' in this tab');
+    } catch (err) { setFeedback(err.message, true); }
+  };
+
+  document.getElementById('btn-clear-keys').onclick = () => {
+    connections.clear();
+    activeProvider = 'openai';
+    mode.value = 'preset';
+    updateMode();
+    modal.close();
+    showToast('Connections cleared');
+  };
+
+  test.onclick = async () => {
+    if (!form.reportValidity()) return;
+    const controller = new AbortController();
+    pendingTest = controller;
+    const timer = setTimeout(() => controller.abort(), 45000);
+    test.disabled = true;
+    setFeedback('Contacting your model…');
+    try {
+      await requestModel(readFields(), 'Reply with the word OK.', 'Connection test', controller.signal);
+      if (pendingTest === controller) setFeedback('Model responded. Choose Use provider to start designing.');
+    } catch (err) {
+      if (pendingTest === controller) setFeedback(err.message, true);
+    } finally {
+      clearTimeout(timer);
+      if (pendingTest === controller) { pendingTest = null; test.disabled = false; }
+    }
+  };
+  updateMode();
+}
+
+// SETUP EVENTS
+window.addEventListener('DOMContentLoaded', () => {
+  // A project Pages URL supplies the real repository name after publication.
+  const owner = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i)?.[1];
+  const project = location.pathname.split('/')[1];
+  if (owner && /^[\w.-]+$/.test(project) && project !== 'index.html') {
+    const link = document.createElement('a');
+    link.href = 'https://github.com/' + owner + '/' + project;
+    link.textContent = 'Star on GitHub';
+    document.getElementById('maker-footer').replaceChildren(link);
+  }
+
+  iconRegistry.forEach(addIconToDock);
+  document.getElementById('dynamic-icon-styles').textContent = iconRegistry.map(icon => icon.css).join('\n');
+  renderGallery();
+  initKeyModal();
+
+  const input = document.getElementById('chat-input');
+  const btnSend = document.getElementById('btn-send');
+  const search = document.getElementById('search-input');
+  const filterBtns = document.querySelectorAll('.tab-btn');
+
+  // Search input
+  search.addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim();
+    renderGallery();
+  });
+
+  // Filter tabs
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.getAttribute('data-filter');
+      renderGallery();
+    });
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleUserMessage();
+    }
+  });
+
+  input.addEventListener('input', () => {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+  });
+
+  btnSend.addEventListener('click', handleUserMessage);
+});
+</script>
+
+</body>
+</html>
