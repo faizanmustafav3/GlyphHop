@@ -2,6 +2,8 @@
 
 A sun that spins, a cow that twitches its ears, a coffee cup with rising steam. GlyphHop is an animated SVG icon studio by [Faizan Mustafa](https://github.com/faizanmustafav3). Preview an icon, copy its SVG and CSS, and paste it into your own page.
 
+**[Try GlyphHop in your browser](https://faizanmustafav3.github.io/GlyphHop/)**
+
 ![GlyphHop showing its animated icon gallery and a freshly created coffee mug](assets/glyphhop-studio.png)
 
 ## Try it locally
