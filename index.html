@@ -141,7 +141,7 @@ svg { display: block; flex-shrink: 0; }
   color: #e3dfe9;
   margin: 14px 0 18px;
 }
-.hero-actions { flex-wrap: wrap; gap: 10px; }
+.hero-actions { flex-wrap: wrap; gap: 8px; }
 .hero-button {
   gap: 7px;
   border-radius: 9px;
@@ -150,7 +150,7 @@ svg { display: block; flex-shrink: 0; }
   font-weight: 750;
   min-height: 37px;
 }
-.play-button { background: var(--mint); color: #21362c; }
+.play-button { background: var(--mint); color: #21362c; border: 1px solid transparent; }
 .play-button:hover { background: #e0ffe9; }
 .hero-copy { color: #faf6ff; border: 1px solid #8e819d; }
 .hero-copy:hover { background: #50465f; }
@@ -245,6 +245,7 @@ svg { display: block; flex-shrink: 0; }
 .dock-label { color: #d3c7dc; white-space: nowrap; }
 .nav-list {
   min-width: 0;
+  flex: 1;
   display: flex;
   gap: 5px;
   overflow-x: auto;
@@ -268,6 +269,17 @@ svg { display: block; flex-shrink: 0; }
   border-color: #80738e;
   background: #51465e;
 }
+.dock-step {
+  flex: none;
+  width: 30px;
+  height: 32px;
+  border: 1px solid #695b79;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.dock-step:hover { background: #51465e; }
+#previous-icon svg { transform: rotate(180deg); }
 
 .library { margin-top: clamp(24px, 2.5vw, 40px); }
 .library-header {
@@ -333,6 +345,7 @@ svg { display: block; flex-shrink: 0; }
   gap: 12px;
 }
 .icon-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -358,6 +371,22 @@ svg { display: block; flex-shrink: 0; }
   filter: drop-shadow(0 1px 1px #ffffff60);
 }
 .icon-card-preview:focus-visible { outline-offset: -4px; }
+.save-icon, .edit-icon {
+  position: absolute;
+  fill: none;
+  top: 6px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--tile-ink);
+  border-radius: 8px;
+}
+.save-icon { right: 6px; }
+.edit-icon { left: 6px; }
+.save-icon:hover, .edit-icon:hover, .save-icon[aria-pressed="true"] { background: #ffffffc9; }
+.save-icon[aria-pressed="true"] { color: var(--purple); fill: currentColor; }
 .tone-violet {
   --tile: #e8e2fa;
   --dot: #ccc2e2;
@@ -450,7 +479,8 @@ svg { display: block; flex-shrink: 0; }
   background: #f0ecf8;
   border-bottom: 1px solid var(--line);
 }
-.maker-heading { gap: 9px; }
+.maker-heading { gap: 9px; white-space: nowrap; }
+#btn-open-keys { white-space: nowrap; }
 .ai-badge-icon {
   width: 30px;
   height: 30px;
@@ -657,6 +687,45 @@ svg { display: block; flex-shrink: 0; }
   margin-bottom: 15px;
 }
 .modal-header h2 { font-size: 23px; }
+.export-preview {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 172px;
+  width: 100%;
+  background: radial-gradient(#d6cede .9px, transparent 1px) center / 12px 12px, #f6f3fb;
+  border-radius: 12px;
+}
+.export-preview[data-dark="true"] {
+  color: white;
+  background: radial-gradient(#53495f .9px, transparent 1px) center / 12px 12px, var(--plum);
+}
+.export-hint {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  bottom: 10px;
+  font-size: 11px;
+}
+.export-options { display: grid; gap: 16px; padding-top: 18px; }
+.export-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.export-field label { min-width: 44px; font-weight: 700; font-size: 13px; }
+#export-size { flex: 1; min-width: 80px; accent-color: var(--purple); }
+#export-color { width: 32px; height: 30px; padding: 0; cursor: pointer; border: 0; background: transparent; }
+.export-field output { font: 500 12px var(--font-mono); color: var(--muted); }
+.export-field .btn-action { margin-left: auto; }
+.export-field .btn-action:disabled { cursor: default; }
+#export-title { overflow-wrap: anywhere; }
+#export-dialog .code-drawer { margin: 0; }
+#export-dialog .modal-footer { gap: 8px; }
+#export-dialog .modal-footer button { flex: auto; }
+#export-feedback:not(:empty) { margin-top: 10px; }
 .modal-body { display: grid; gap: 12px; }
 .modal-body p, .modal-box > p, .modal-box small {
   color: var(--muted);
@@ -704,6 +773,21 @@ svg { display: block; flex-shrink: 0; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (min-width: 901px) and (max-height: 730px) { .chatbot-panel { position: static; } }
+@media (min-width: 901px) and (min-height: 731px) {
+  .chatbot-panel { max-height: calc(100dvh - 100px); overflow-y: auto; }
+}
+@media (min-width: 901px) and (max-width: 1230px), (min-width: 621px) and (max-width: 820px) {
+  .hero-button { padding-inline: 8px; }
+  .hero-actions { gap: 6px; }
+  .hero-copy svg { display: none; }
+  .hero-body { grid-template-columns: 1.45fr 1fr; }
+}
+@media (min-width: 901px) and (max-width: 1230px), (max-width: 360px) {
+  .chat-header { padding-inline: 12px; }
+  .chat-header h2 { font-size: 20px; }
+  .maker-heading { gap: 6px; }
+  #btn-open-keys { padding-inline: 8px; }
+}
 @media (max-width: 900px) {
   .app-layout { grid-template-columns: minmax(0, 1fr); }
   .chatbot-panel { position: static; }
@@ -754,12 +838,30 @@ svg { display: block; flex-shrink: 0; }
   .icon-card-info { padding: 8px; }
   .quick-tags-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 360px) {
+@media (max-width: 460px) {
+  #export-dialog .modal-footer button { padding-inline: 8px; font-size: 11.5px; }
+  #export-dialog .modal-footer svg { display: none; }
+  .export-field { gap: 8px; }
+  .export-field label { min-width: 34px; }
+  .export-field .btn-action { font-size: 11px; padding-inline: 7px; }
+}
+@media (max-width: 377px) {
+  .brand-title { font-size: 21px; }
+  .brand-group { gap: 6px; }
   .header-nav { gap: 8px; }
+  .header-nav a { white-space: nowrap; font-size: 11px; }
+  .hero-copy svg { display: none; }
+  .hero-button { padding-inline: 7px; }
+  .workbench-info h1 { font-size: 28px; }
+  #export-dialog { padding-inline: 14px; }
+  #export-dialog .export-field { gap: 5px; }
+  #export-dialog .export-field output { font-size: 10.5px; }
+  #export-dialog .export-field .btn-action { padding-inline: 5px; }
+  #export-dialog .modal-footer { gap: 4px; }
+  #export-dialog .modal-footer button { padding-inline: 6px; font-size: 11px; }
   .wrap { padding-inline: 11px; }
   .icon-card-info { gap: 3px; }
   .tab-btn { padding-inline: 8px; }
-  .chat-header { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -782,6 +884,14 @@ svg { display: block; flex-shrink: 0; }
     <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5.5 5.5"/></g></symbol>
     <symbol id="play" viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3z" fill="currentColor"/></symbol>
+    <symbol id="chevron" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="ribbon" viewBox="0 0 16 16"><path d="M3.5 14V3.5A1.5 1.5 0 0 1 5 2h6a1.5 1.5 0 0 1 1.5 1.5V14L8 11z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+    <symbol id="tune" viewBox="0 0 16 16">
+      <g stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.3">
+        <path d="M1.5 4.5H4m4 0h6.5m-13 7H8m4 0h2.5"/>
+        <circle cx="6" cy="4.5" r="1.8"/><circle cx="10" cy="11.5" r="1.8"/>
+      </g>
+    </symbol>
     <symbol id="key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="9" r="4.8"/><path d="m11.6 12.4 8.5 8.5m-4.6-4.6 2.8-2.7m-.4 5.1 2.7-2.6"/></g></symbol>
   </defs>
 </svg>
@@ -811,6 +921,7 @@ svg { display: block; flex-shrink: 0; }
           <p>Pick an icon, play its motion, and copy the SVG and CSS into your project.</p>
           <div class="hero-actions">
             <button class="hero-button play-button" id="play-motion"><svg width="13" height="13" aria-hidden="true"><use href="#play"/></svg>Play motion</button>
+            <button class="hero-button hero-copy" id="customize-current"><svg width="14" height="14" aria-hidden="true"><use href="#tune"/></svg>Customize</button>
             <button class="hero-button hero-copy" id="copy-current"><svg width="14" height="14" aria-hidden="true"><use href="#copy"/></svg>Copy code</button>
           </div>
         </div>
@@ -822,22 +933,30 @@ svg { display: block; flex-shrink: 0; }
       </div>
       <div class="dock-container">
         <span class="dock-label">Preview</span>
+        <button class="dock-step" id="previous-icon" aria-label="Previous icon">
+          <svg width="15" height="15" aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
         <div class="nav-list" id="main-nav-dock" role="group" aria-label="Choose a preview icon"></div>
+        <button class="dock-step" id="next-icon" aria-label="Next icon">
+          <svg width="15" height="15" aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
       </div>
     </section>
 
     <section class="library" id="library" aria-labelledby="library-heading">
       <div class="library-header">
-        <div class="library-title"><h2 id="library-heading">Icon library</h2><span class="count" id="total-count" aria-label="Total icons">9</span></div>
+        <div class="library-title"><h2 id="library-heading">Icon library</h2><span class="count" id="total-count" aria-label="Total icons"></span></div>
         <label class="search-box">
           <svg width="15" height="15" aria-hidden="true"><use href="#search"/></svg>
-          <input type="search" id="search-input" aria-label="Search icons" placeholder="Search icons…">
+          <input type="search" id="search-input" aria-label="Search icons by name or keyword" placeholder="Search icons…">
         </label>
       </div>
       <div class="filter-tabs" role="group" aria-label="Filter icons">
         <button class="tab-btn" data-filter="all" aria-pressed="true">All icons</button>
         <button class="tab-btn" data-filter="core" aria-pressed="false">Core UI</button>
+        <button class="tab-btn" data-filter="media" aria-pressed="false">Media</button>
         <button class="tab-btn" data-filter="vector" aria-pressed="false">Illustrations</button>
+        <button class="tab-btn" data-filter="saved" aria-pressed="false">Saved <span id="saved-count">0</span></button>
         <button class="tab-btn" data-filter="ai" aria-pressed="false">My creations</button>
       </div>
       <div class="showcase-grid" id="showcase-grid"></div>
@@ -918,23 +1037,67 @@ svg { display: block; flex-shrink: 0; }
   </form>
 </dialog>
 
+<dialog class="modal-box" id="export-dialog" aria-labelledby="export-title">
+  <div class="modal-header">
+    <h2 id="export-title"></h2>
+    <button class="btn-icon" type="button" onclick="this.closest('dialog').close()" aria-label="Close customization">✕</button>
+  </div>
+  <button class="export-preview group" id="export-preview" type="button">
+    <span aria-hidden="true" id="export-sample"></span>
+    <span class="export-hint"><svg width="12" height="12" aria-hidden="true"><use href="#play"/></svg>Play motion</span>
+  </button>
+  <div class="export-options">
+    <div class="export-field">
+      <label for="export-size">Size</label>
+      <input type="range" id="export-size" min="12" max="96" value="20">
+      <output for="export-size" id="size-value"></output>
+    </div>
+    <div class="export-field">
+      <label for="export-color">Color</label>
+      <input type="color" id="export-color" value="#242134">
+      <output for="export-color" id="color-value"></output>
+      <button type="button" class="btn-action" id="inherit-color">Use text color</button>
+    </div>
+    <details class="code-drawer" id="export-details">
+      <summary>View SVG and CSS</summary>
+      <pre class="code-drawer-content" id="export-source" tabindex="0"></pre>
+    </details>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn-action primary" id="export-copy">
+      <svg width="14" height="14" aria-hidden="true"><use href="#copy"/></svg>Copy SVG
+    </button>
+    <button type="button" class="btn-action" id="export-download">
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 11v2.5h12V11M8 2v8m-3-3 3 3 3-3"/>
+      </svg>Download SVG
+    </button>
+    <button type="button" class="btn-action" id="share-icon">Copy link</button>
+  </div>
+  <p id="export-feedback" role="status"></p>
+</dialog>
+
 <dialog class="modal-box" id="copy-dialog" aria-labelledby="copy-title">
   <div class="modal-header">
     <h2 id="copy-title">Copy icon code</h2>
     <button type="button" class="btn-icon" onclick="this.closest('dialog').close()" aria-label="Close code">✕</button>
   </div>
-  <p>Select and copy the snippet into your HTML.</p>
-  <textarea id="copy-source" readonly aria-label="Icon HTML and CSS" rows="10"></textarea>
+  <p>Select the text below and copy it manually.</p>
+  <textarea id="copy-source" readonly aria-labelledby="copy-title" rows="10"></textarea>
 </dialog>
 
 <!-- Toast Message -->
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-// INITIAL ICON REGISTRY
+function lineIcon(shapes) {
+  return `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`;
+}
+
 const iconRegistry = [
   {
     id: 'projects',
+    keywords: 'directory files open projects',
     name: 'Folder',
     type: 'core',
     typeName: 'Interface',
@@ -944,6 +1107,7 @@ const iconRegistry = [
   },
   {
     id: 'artifacts',
+    keywords: 'stack sheets layers',
     name: 'Layers',
     type: 'core',
     typeName: 'Interface',
@@ -953,6 +1117,7 @@ const iconRegistry = [
   },
   {
     id: 'scheduled',
+    keywords: 'time schedule timer',
     name: 'Clock',
     type: 'core',
     typeName: 'Turning hands',
@@ -962,11 +1127,12 @@ const iconRegistry = [
     transform-origin: 8px 8px;
     transition: transform 600ms cubic-bezier(0.3, 0.9, 0.4, 1);
   }
-  .group:hover .clock-hand-hour, .icon-card:hover .clock-hand-hour, .chat-preview-stage:hover .clock-hand-hour, .workbench-stage:hover .clock-hand-hour { transform: rotate(30deg); }
-  .group:hover .clock-hand-min,  .icon-card:hover .clock-hand-min,  .chat-preview-stage:hover .clock-hand-min,  .workbench-stage:hover .clock-hand-min  { transform: rotate(390deg); }`
+  .group:hover .clock-hand-hour { transform: rotate(30deg); }
+  .group:hover .clock-hand-min  { transform: rotate(390deg); }`
   },
   {
     id: 'customize',
+    keywords: 'settings controls preferences adjust',
     name: 'Sliders',
     type: 'core',
     typeName: 'Interface',
@@ -976,6 +1142,7 @@ const iconRegistry = [
   },
   {
     id: 'bucket',
+    keywords: 'add create plus storage',
     name: 'Bucket',
     type: 'vector',
     typeName: 'Swinging handle',
@@ -985,7 +1152,7 @@ const iconRegistry = [
     transform-origin: 8px 6px;
     transition: transform 400ms cubic-bezier(0.3, 0.9, 0.4, 1);
   }
-  .group:hover .bucket-handle, .icon-card:hover .bucket-handle, .chat-preview-stage:hover .bucket-handle, .workbench-stage:hover .bucket-handle {
+  .group:hover .bucket-handle {
     transform: rotate(-18deg);
   }
   .bucket-plus {
@@ -993,12 +1160,13 @@ const iconRegistry = [
     transform-origin: 8px 9.5px;
     transition: transform 300ms cubic-bezier(0.3, 0.9, 0.4, 1);
   }
-  .group:hover .bucket-plus, .icon-card:hover .bucket-plus, .chat-preview-stage:hover .bucket-plus, .workbench-stage:hover .bucket-plus {
+  .group:hover .bucket-plus {
     transform: rotate(90deg);
   }`
   },
   {
     id: 'cow',
+    keywords: 'animal clover mascot',
     name: 'Clover the Cow',
     type: 'vector',
     typeName: 'Twitching ears',
@@ -1023,39 +1191,39 @@ const iconRegistry = [
     transform-origin: 8px 11.2px;
     transition: transform 300ms ease;
   }
-  .group:hover .cow-head, .icon-card:hover .cow-head, .chat-preview-stage:hover .cow-head, .workbench-stage:hover .cow-head {
-    animation: cow-head-bob 600ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  .group:hover .cow-head {
+    animation: gh-cow-head-bob 600ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
-  .group:hover .cow-ear-l, .icon-card:hover .cow-ear-l, .chat-preview-stage:hover .cow-ear-l, .workbench-stage:hover .cow-ear-l {
-    animation: cow-ear-twitch-l 700ms ease-out forwards;
+  .group:hover .cow-ear-l {
+    animation: gh-cow-ear-twitch-l 700ms ease-out forwards;
   }
-  .group:hover .cow-ear-r, .icon-card:hover .cow-ear-r, .chat-preview-stage:hover .cow-ear-r, .workbench-stage:hover .cow-ear-r {
-    animation: cow-ear-twitch-r 700ms ease-out forwards;
+  .group:hover .cow-ear-r {
+    animation: gh-cow-ear-twitch-r 700ms ease-out forwards;
   }
-  .group:hover .cow-snout, .icon-card:hover .cow-snout, .chat-preview-stage:hover .cow-snout, .workbench-stage:hover .cow-snout {
-    animation: cow-chew 1.2s ease-in-out 300ms infinite;
+  .group:hover .cow-snout {
+    animation: gh-cow-chew 1.2s ease-in-out 300ms infinite;
   }
-  @keyframes cow-head-bob {
+  @keyframes gh-cow-head-bob {
     0%   { transform: translateY(0) rotate(0deg); }
     35%  { transform: translateY(-0.8px) rotate(-3deg); }
     70%  { transform: translateY(0.2px) rotate(1.5deg); }
     100% { transform: translateY(-0.3px) rotate(0deg); }
   }
-  @keyframes cow-ear-twitch-l {
+  @keyframes gh-cow-ear-twitch-l {
     0%   { transform: rotate(0deg); }
     20%  { transform: rotate(-24deg); }
     45%  { transform: rotate(-8deg); }
     70%  { transform: rotate(-20deg); }
     100% { transform: rotate(-14deg); }
   }
-  @keyframes cow-ear-twitch-r {
+  @keyframes gh-cow-ear-twitch-r {
     0%   { transform: rotate(0deg); }
     20%  { transform: rotate(24deg); }
     45%  { transform: rotate(8deg); }
     70%  { transform: rotate(20deg); }
     100% { transform: rotate(14deg); }
   }
-  @keyframes cow-chew {
+  @keyframes gh-cow-chew {
     0%, 100% { transform: translateX(0); }
     25%      { transform: translateX(0.6px) scaleX(1.02); }
     75%      { transform: translateX(-0.6px) scaleX(1.02); }
@@ -1063,6 +1231,7 @@ const iconRegistry = [
   },
   {
     id: 'sun',
+    keywords: 'day sunny light theme weather',
     name: 'Sun',
     type: 'vector',
     typeName: 'Solar Vector',
@@ -1077,15 +1246,16 @@ const iconRegistry = [
     transform-origin: 8px 8px;
     transition: transform 300ms ease;
   }
-  .group:hover .sun-rays, .icon-card:hover .sun-rays, .chat-preview-stage:hover .sun-rays, .workbench-stage:hover .sun-rays {
+  .group:hover .sun-rays {
     transform: rotate(45deg);
   }
-  .group:hover .sun-core, .icon-card:hover .sun-core, .chat-preview-stage:hover .sun-core, .workbench-stage:hover .sun-core {
+  .group:hover .sun-core {
     transform: scale(1.08);
   }`
   },
   {
     id: 'moon',
+    keywords: 'night stars dark theme',
     name: 'Moon',
     type: 'vector',
     typeName: 'Lunar Vector',
@@ -1107,20 +1277,21 @@ const iconRegistry = [
     transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1) 100ms, opacity 300ms ease;
     opacity: 0.5;
   }
-  .group:hover .moon-body, .icon-card:hover .moon-body, .chat-preview-stage:hover .moon-body, .workbench-stage:hover .moon-body {
+  .group:hover .moon-body {
     transform: rotate(-16deg);
   }
-  .group:hover .moon-star-1, .icon-card:hover .moon-star-1, .chat-preview-stage:hover .moon-star-1, .workbench-stage:hover .moon-star-1 {
+  .group:hover .moon-star-1 {
     transform: scale(1.25) rotate(45deg);
     opacity: 1;
   }
-  .group:hover .moon-star-2, .icon-card:hover .moon-star-2, .chat-preview-stage:hover .moon-star-2, .workbench-stage:hover .moon-star-2 {
+  .group:hover .moon-star-2 {
     transform: scale(1.4);
     opacity: 1;
   }`
   },
   {
     id: 'wait',
+    keywords: 'time loading wait sand timer',
     name: 'Hourglass',
     type: 'vector',
     typeName: 'Hourglass Vector',
@@ -1147,28 +1318,332 @@ const iconRegistry = [
     stroke-dashoffset: 6;
     transition: opacity 150ms ease;
   }
-  .group:hover .sand-upper, .icon-card:hover .sand-upper, .chat-preview-stage:hover .sand-upper, .workbench-stage:hover .sand-upper {
+  .group:hover .sand-upper {
     transform: scaleY(0);
     opacity: 0;
   }
-  .group:hover .sand-lower, .icon-card:hover .sand-lower, .chat-preview-stage:hover .sand-lower, .workbench-stage:hover .sand-lower {
+  .group:hover .sand-lower {
     transform: scaleY(1);
     opacity: 1;
   }
-  .group:hover .sand-stream, .icon-card:hover .sand-stream, .chat-preview-stage:hover .sand-stream, .workbench-stage:hover .sand-stream {
-    animation: sand-stream-fall 550ms ease-out forwards;
+  .group:hover .sand-stream {
+    animation: gh-sand-stream-fall 550ms ease-out forwards;
   }
-  @keyframes sand-stream-fall {
+  @keyframes gh-sand-stream-fall {
     0%   { opacity: 0; stroke-dashoffset: 6; }
     20%  { opacity: 1; stroke-dashoffset: 0; }
     80%  { opacity: 1; }
     100% { opacity: 0; }
   }`
+  },
+  {
+    id: 'download',
+    keywords: 'save file import arrow down',
+    name: 'Download',
+    type: 'core',
+    typeName: 'Drop into tray',
+    svg: lineIcon(`
+      <path d="M2 10.5v2A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-2"/>
+      <path class="download-arrow" d="M8 2v8m-3-3 3 3 3-3"/>`),
+    css: `.group:hover .download-arrow { animation: gh-drop 550ms ease-out; }
+    @keyframes gh-drop {
+      30% { transform: translateY(-1px); }
+      65% { transform: translateY(2px); }
+    }`
+  },
+  {
+    id: 'upload',
+    keywords: 'send file export arrow up',
+    name: 'Upload',
+    type: 'core',
+    typeName: 'Arrow lift',
+    svg: lineIcon(`
+      <path d="M2 10.5v2A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-2"/>
+      <path class="upload-arrow" d="M8 11V3M5 6l3-3 3 3"/>`),
+    css: `.upload-arrow { transition: transform 300ms cubic-bezier(.2, 1.6, .4, 1); }
+    .group:hover .upload-arrow { transform: translateY(-1.6px); }`
+  },
+  {
+    id: 'duplicate',
+    keywords: 'copy clipboard clone',
+    name: 'Duplicate',
+    type: 'core',
+    typeName: 'Split sheets',
+    svg: lineIcon(`
+      <rect class="duplicate-back" x="2.5" y="2" width="8" height="9" rx="1.5"/>
+      <rect class="duplicate-front" x="5.5" y="5" width="8" height="9" rx="1.5"/>`),
+    css: `.duplicate-back, .duplicate-front { transition: transform 240ms ease; }
+    .group:hover .duplicate-back { transform: translate(-1px, -1px); }
+    .group:hover .duplicate-front { transform: translate(1px, 1px); }`
+  },
+  {
+    id: 'trash',
+    keywords: 'delete remove bin discard',
+    name: 'Trash',
+    type: 'core',
+    typeName: 'Lift the lid',
+    svg: lineIcon(`
+      <path d="m3.5 5.5.8 7.6a1 1 0 0 0 1 .9h5.4a1 1 0 0 0 1-.9l.8-7.6M6.5 7.5l.2 4m2.8-4-.2 4"/>
+      <path class="trash-lid" d="M2 4h12M6 4V2h4v2"/>`),
+    css: `.trash-lid { transform-origin: 3px 4px; transition: transform 260ms ease-out; }
+    .group:hover .trash-lid { transform: rotate(-12deg) translateY(-.3px); }`
+  },
+  {
+    id: 'bookmark',
+    keywords: 'favorite save flag reading',
+    name: 'Bookmark',
+    type: 'core',
+    typeName: 'Save a page',
+    svg: lineIcon(`
+      <path class="bookmark-ribbon" fill="currentColor" fill-opacity="0" d="M3.5 14V3.5A1.5 1.5 0 0 1 5 2h6a1.5 1.5 0 0 1 1.5 1.5V14L8 11z"/>`),
+    css: `.bookmark-ribbon { transition: fill-opacity 250ms ease, transform 300ms ease; }
+    .group:hover .bookmark-ribbon { fill-opacity: .35; transform: translateY(-1px); }`
+  },
+  {
+    id: 'archive',
+    keywords: 'store storage files inbox',
+    name: 'Archive',
+    type: 'core',
+    typeName: 'Close the box',
+    svg: lineIcon(`
+      <path d="M3 6.5v6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-6M6.5 9h3"/>
+      <rect class="archive-cover" x="1.8" y="2" width="12.4" height="3" rx=".8"/>`),
+    css: `.archive-cover { transition: transform 320ms cubic-bezier(.3, 1.5, .6, 1); }
+    .group:hover .archive-cover { transform: translateY(1.5px); }`
+  },
+  {
+    id: 'search',
+    keywords: 'find magnifying glass zoom',
+    name: 'Search',
+    type: 'core',
+    typeName: 'Zoom in',
+    svg: lineIcon(`
+      <path d="m10.5 10.5 3.5 3.5"/>
+      <circle class="search-lens" cx="6.7" cy="6.7" r="4.8"/>`),
+    css: `.search-lens { transform-origin: 6.7px 6.7px; transition: transform 280ms ease; }
+    .group:hover .search-lens { transform: scale(1.19); }`
+  },
+  {
+    id: 'menu',
+    keywords: 'hamburger navigation toggle close',
+    name: 'Menu',
+    type: 'core',
+    typeName: 'Morph to close',
+    svg: lineIcon(`
+      <path class="menu-top" d="M2 4h12"/>
+      <path class="menu-middle" d="M2 8h12"/>
+      <path class="menu-bottom" d="M2 12h12"/>`),
+    css: `.menu-top, .menu-bottom { transform-origin: 8px 8px; transition: transform 300ms ease; }
+    .menu-middle { transition: opacity 180ms ease; }
+    .group:hover .menu-top { transform: rotate(45deg) translateY(4px); }
+    .group:hover .menu-middle { opacity: 0; }
+    .group:hover .menu-bottom { transform: rotate(-45deg) translateY(-4px); }`
+  },
+  {
+    id: 'refresh',
+    keywords: 'reload rotate sync retry spin',
+    name: 'Refresh',
+    type: 'core',
+    typeName: 'Full spin',
+    svg: lineIcon(`
+      <path class="refresh-loop" d="M13.6 6a5.9 5.9 0 0 0-11.1 0M2 3v3.3h3.3M2.4 10a5.9 5.9 0 0 0 11.1 0M14 13V9.7h-3.3"/>`),
+    css: `.refresh-loop { transform-origin: center; transition: transform 620ms cubic-bezier(.3, .8, .4, 1); }
+    .group:hover .refresh-loop { transform: rotate(360deg); }`
+  },
+  {
+    id: 'external-link',
+    keywords: 'open new tab navigate arrow',
+    name: 'External link',
+    type: 'core',
+    typeName: 'Pop out',
+    svg: lineIcon(`
+      <path d="M7 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9"/>
+      <path class="external-arrow" d="M7 9 13.5 2.5M9 2.5h4.5V7"/>`),
+    css: `.external-arrow { transition: transform 260ms cubic-bezier(.3, 1.4, .6, 1); }
+    .group:hover .external-arrow { transform: translate(1.2px, -1.2px); }`
+  },
+  {
+    id: 'compass',
+    keywords: 'navigation direction explore',
+    name: 'Compass',
+    type: 'vector',
+    typeName: 'Find north',
+    svg: lineIcon(`
+      <circle cx="8" cy="8" r="6.4"/>
+      <path class="compass-needle" d="M11.2 4.8 9.4 9.4l-4.6 1.8 1.8-4.6zM6.6 6.6l2.8 2.8"/>`),
+    css: `.compass-needle { transform-origin: center; transition: transform 550ms cubic-bezier(.3, 1.7, .45, 1); }
+    .group:hover .compass-needle { transform: rotate(-45deg); }`
+  },
+  {
+    id: 'map-pin',
+    keywords: 'location place marker gps',
+    name: 'Map pin',
+    type: 'vector',
+    typeName: 'Drop a pin',
+    svg: lineIcon(`
+      <path d="M4.5 14.5h7"/>
+      <g class="map-marker">
+        <path d="M13 6.5c0 3.3-5 6.5-5 6.5S3 9.8 3 6.5a5 5 0 0 1 10 0Z"/>
+        <circle cx="8" cy="6.4" r="1.7"/>
+      </g>`),
+    css: `.group:hover .map-marker { animation: gh-land 500ms ease; }
+    @keyframes gh-land {
+      28% { transform: translateY(-.8px); }
+      60% { transform: translateY(1px); }
+      80% { transform: translateY(-.3px); }
+    }`
+  },
+  {
+    id: 'play',
+    keywords: 'video start player',
+    name: 'Play',
+    type: 'media',
+    typeName: 'Start playback',
+    svg: lineIcon(`
+      <circle cx="8" cy="8" r="6.4"/>
+      <path class="play-triangle" d="M6.5 5.2 11 8l-4.5 2.8z" fill="currentColor" stroke="none"/>`),
+    css: `.play-triangle { transform-origin: center; transition: transform 280ms ease-out; }
+    .group:hover .play-triangle { transform: translateX(.6px) scale(1.18); }`
+  },
+  {
+    id: 'skip-forward',
+    keywords: 'media next song audio fast forward',
+    name: 'Next track',
+    type: 'media',
+    typeName: 'Skip forward',
+    svg: lineIcon(`
+      <path d="M13.5 3v10"/>
+      <path class="skip-triangle" d="M2.5 3 10 8l-7.5 5z"/>`),
+    css: `.group:hover .skip-triangle { animation: gh-skip 480ms ease-in-out; }
+    @keyframes gh-skip {
+      45% { transform: translateX(2px); }
+      75% { transform: translateX(-.6px); }
+    }`
+  },
+  {
+    id: 'volume',
+    keywords: 'sound speaker audio loud',
+    name: 'Volume',
+    type: 'media',
+    typeName: 'Sound waves',
+    svg: lineIcon(`
+      <path d="M1.5 6H4l4-3v10l-4-3H1.5z"/>
+      <path class="volume-near" d="M10.5 5.5a3.8 3.8 0 0 1 0 5"/>
+      <path class="volume-far" d="M12.7 3.5a6.8 6.8 0 0 1 0 9"/>`),
+    css: `.group:hover .volume-near { animation: gh-resonate 850ms ease infinite; }
+    .group:hover .volume-far { animation: gh-resonate 850ms ease 140ms infinite; }
+    @keyframes gh-resonate {
+      50% { transform: translateX(.5px); opacity: .25; }
+    }`
+  },
+  {
+    id: 'equalizer',
+    keywords: 'audio music bars waveform',
+    name: 'Equalizer',
+    type: 'media',
+    typeName: 'Pulse to the beat',
+    svg: lineIcon(`
+      <g class="equalizer-bars">
+        <path d="M2 6v4M11 4v8"/>
+        <path d="M5 3v10M14 6v4"/>
+        <path d="M8 5v6"/>
+      </g>`),
+    css: `.group:hover .equalizer-bars path { transform-origin: center; animation: gh-level 800ms ease-in-out infinite; }
+    .group:hover .equalizer-bars path:nth-child(2) { animation-delay: -260ms; }
+    .group:hover .equalizer-bars path:nth-child(3) { animation-delay: -520ms; }
+    @keyframes gh-level {
+      30% { transform: scaleY(.45); }
+      70% { transform: scaleY(1.3); }
+    }`
+  },
+  {
+    id: 'camera',
+    keywords: 'photo lens picture image capture',
+    name: 'Camera',
+    type: 'media',
+    typeName: 'Shutter blink',
+    svg: lineIcon(`
+      <path d="M1.5 6A1.5 1.5 0 0 1 3 4.5h2l1-2h4l1 2h2A1.5 1.5 0 0 1 14.5 6v6a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 12z"/>
+      <circle class="camera-lens" cx="8" cy="8.7" r="2.7"/>`),
+    css: `.camera-lens { transform-origin: 8px 8.7px; }
+    .group:hover .camera-lens { animation: gh-shutter 440ms ease-in-out; }
+    @keyframes gh-shutter {
+      40% { transform: scale(.24); }
+      75% { transform: scale(1.12); }
+    }`
+  },
+  {
+    id: 'microphone',
+    keywords: 'voice audio mic sound recording',
+    name: 'Microphone',
+    type: 'media',
+    typeName: 'Recording pulse',
+    svg: lineIcon(`
+      <path d="M3 7a5 5 0 0 0 10 0M8 12v2.5M5.5 14.5h5"/>
+      <rect class="mic-capsule" x="5.5" y="1.5" width="5" height="8" rx="2.5" fill="currentColor" fill-opacity="0"/>`),
+    css: `.group:hover .mic-capsule { animation: gh-record 1.2s ease-in-out infinite; }
+    @keyframes gh-record {
+      50% { fill-opacity: .65; }
+    }`
   }
 ];
 
 let activeFilter = 'all';
 let searchQuery = '';
+const savedKey = 'glyphhop.saved-icons';
+let savedIcons = readSavedIcons();
+
+// A shared preview may be opened in a second tab on the same device.
+window.addEventListener('storage', event => {
+  if (event.key !== savedKey && event.key !== null) return;
+  savedIcons = readSavedIcons();
+  if (activeFilter === 'saved') {
+    renderGallery();
+    return;
+  }
+  document.querySelectorAll('.save-icon').forEach(setSaveButton);
+  document.getElementById('saved-count').textContent = savedIcons.size;
+});
+
+function readSavedIcons() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(savedKey) || '[]');
+    if (Array.isArray(ids)) {
+      return new Set(ids.filter(id => iconRegistry.some(icon => icon.type !== 'ai' && icon.id === id)));
+    }
+  } catch {
+    // Browsing and saving for this session also work when storage is unavailable.
+  }
+  return new Set();
+}
+
+function toggleSaved(icon, button) {
+  if (savedIcons.has(icon.id)) savedIcons.delete(icon.id);
+  else savedIcons.add(icon.id);
+  try {
+    localStorage.setItem(savedKey, JSON.stringify([...savedIcons]));
+  } catch {
+    showToast('Storage unavailable. Changes apply to this tab only.');
+  }
+
+  if (activeFilter === 'saved') {
+    const controls = [...document.querySelectorAll('.save-icon')];
+    const index = controls.indexOf(button);
+    renderGallery();
+    const remaining = document.querySelectorAll('.save-icon');
+    const next = remaining[index] || remaining[index - 1] || document.querySelector('[data-filter="saved"]');
+    next.focus();
+    return;
+  }
+  setSaveButton(button);
+  document.getElementById('saved-count').textContent = savedIcons.size;
+}
+
+function setSaveButton(button) {
+  const saved = savedIcons.has(button.dataset.iconId);
+  button.setAttribute('aria-pressed', String(saved));
+  button.title = saved ? 'Remove from saved' : 'Save on this device';
+}
 
 let selectedIcon;
 const tones = ['violet', 'mint', 'apricot', 'blue', 'rose', 'lemon'];
@@ -1183,9 +1658,24 @@ function highlightStage(id) {
   stage.classList.remove('is-playing');
   document.getElementById('stage-icon-preview').innerHTML = item.svg;
   document.getElementById('stage-icon-name').textContent = item.name;
-  document.querySelectorAll('#main-nav-dock button').forEach(button => {
+  const dock = document.getElementById('main-nav-dock');
+  dock.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.iconId === id));
   });
+  // Keep the selection visible without scrolling the page away from the gallery.
+  const selected = dock.querySelector('[aria-pressed="true"]');
+  const bounds = dock.getBoundingClientRect();
+  const iconBounds = selected.getBoundingClientRect();
+  if (iconBounds.left < bounds.left || iconBounds.right > bounds.right) {
+    dock.scrollLeft += iconBounds.left - bounds.left - (dock.clientWidth - iconBounds.width) / 2;
+  }
+}
+
+function stepThroughDock(direction) {
+  const index = iconRegistry.findIndex(icon => icon.id === selectedIcon);
+  const next = (index + direction + iconRegistry.length) % iconRegistry.length;
+  highlightStage(iconRegistry[next].id);
+  playPreview(document.getElementById('workbench-active-stage'));
 }
 
 // Add an explicit playback state to the studio's hover rules for touch and keyboard controls.
@@ -1208,16 +1698,35 @@ function renderGallery() {
   const grid = document.getElementById('showcase-grid');
   grid.innerHTML = '';
 
+  const terms = searchQuery.toLowerCase().split(/[\s-]+/).filter(Boolean);
   const filtered = iconRegistry.filter(icon => {
-    const matchesFilter = activeFilter === 'all' || icon.type === activeFilter;
-    const matchesSearch = !searchQuery || icon.name.toLowerCase().includes(searchQuery.toLowerCase()) || icon.typeName.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesFilter && matchesSearch;
+    if (activeFilter === 'saved') {
+      if (!savedIcons.has(icon.id)) return false;
+    } else if (activeFilter !== 'all' && icon.type !== activeFilter) return false;
+    const searchable = [icon.name, icon.typeName, icon.keywords].join(' ').toLowerCase();
+    return terms.every(term => searchable.includes(term));
   });
 
   if (!filtered.length) {
     const empty = document.createElement('p');
     empty.className = 'empty-gallery';
-    empty.textContent = searchQuery ? 'No matching icons. Try another name.' : 'Create an icon in the maker to see it here.';
+    empty.textContent = activeFilter === 'saved'
+      ? 'Use the bookmark on a library icon to save it on this device.'
+      : 'Create an icon in the maker to see it here.';
+    if (searchQuery) {
+      empty.textContent = 'No matches in this collection. ';
+      const reset = document.createElement('button');
+      reset.className = 'btn-action';
+      reset.textContent = 'Show all icons';
+      reset.onclick = () => {
+        const search = document.getElementById('search-input');
+        search.value = '';
+        searchQuery = '';
+        document.querySelector('[data-filter="all"]').click();
+        search.focus();
+      };
+      empty.appendChild(reset);
+    }
     grid.appendChild(empty);
   }
   filtered.forEach(icon => {
@@ -1227,6 +1736,9 @@ function renderGallery() {
     card.onmouseenter = () => highlightStage(icon.id);
     card.innerHTML = `
       <button class="icon-card-preview" aria-label="Play ${escapeHtml(icon.name)} animation">${icon.svg}</button>
+      <button class="edit-icon" aria-label="Customize ${escapeHtml(icon.name)}" title="Customize">
+        <svg width="15" height="15" aria-hidden="true"><use href="#tune"/></svg>
+      </button>
       <div class="icon-card-info">
         <div><div class="icon-card-name">${escapeHtml(icon.name)}</div><div class="icon-card-type">${escapeHtml(icon.typeName)}</div></div>
         <button class="icon-card-btn" aria-label="Copy SVG and CSS for ${escapeHtml(icon.name)}" title="Copy SVG + CSS">
@@ -1239,41 +1751,160 @@ function renderGallery() {
       playPreview(card);
       playPreview(document.getElementById('workbench-active-stage'));
     };
+    card.querySelector('.edit-icon').onclick = () => customizeIcon(icon.id);
     const copy = card.querySelector('.icon-card-btn');
     copy.onclick = () => copyIconCode(icon.id, copy);
+    if (icon.type !== 'ai') {
+      const save = document.createElement('button');
+      save.className = 'save-icon';
+      save.dataset.iconId = icon.id;
+      save.setAttribute('aria-label', 'Save ' + icon.name);
+      save.innerHTML = '<svg width="15" height="15" aria-hidden="true"><use href="#ribbon"/></svg>';
+      save.onclick = () => toggleSaved(icon, save);
+      setSaveButton(save);
+      card.appendChild(save);
+    }
     grid.appendChild(card);
   });
 
   document.getElementById('total-count').textContent = iconRegistry.length;
+  document.getElementById('saved-count').textContent = savedIcons.size;
 }
 
-// COPY CODE BUNDLE
-async function copyIconCode(id, button) {
-  const item = iconRegistry.find(x => x.id === id);
+// The same SVG can be pasted into an HTML page or saved as its own XML file.
+function iconSnippet(item, size = 20, color = '') {
+  const template = document.createElement('template');
+  template.innerHTML = item.svg;
+  const svg = template.content.querySelector('svg');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', item.name);
+  svg.setAttribute('width', size);
+  svg.setAttribute('height', size);
+  if (color) svg.setAttribute('color', color);
+
+  // Prefix part names in both the markup and its rules to avoid styling the host page.
+  const parts = new Set();
+  for (const element of svg.querySelectorAll('[class]')) {
+    for (const name of [...element.classList]) {
+      parts.add(name);
+      element.classList.replace(name, 'gh-' + name);
+    }
+  }
+  svg.setAttribute('class', 'glyphhop-icon');
+  const css = item.css.replace(/\.([a-z][\w-]*)/gi, (selector, name) =>
+    parts.has(name) ? '.gh-' + name : selector
+  ).replaceAll('.group:hover', '.glyphhop-icon:hover');
+  const style = document.createElementNS(svg.namespaceURI, 'style');
+  style.textContent = `\n@media (prefers-reduced-motion: no-preference) {\n${css}\n}\n`;
+  svg.prepend(style);
+  return new XMLSerializer().serializeToString(svg);
+}
+
+function downloadSvg(name, text) {
+  const file = new Blob([text], { type: 'image/svg+xml;charset=utf-8' });
+  const link = document.createElement('a');
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  link.download = 'glyphhop-' + (slug || 'icon') + '.svg';
+  link.href = URL.createObjectURL(file);
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
+function shareUrl(id, size, color) {
+  const page = location.protocol === 'file:'
+    ? new URL('https://faizanmustafav3.github.io/GlyphHop/')
+    : new URL(location.pathname, location.origin);
+  const settings = new URLSearchParams({ icon: id, size });
+  if (color) settings.set('color', color.slice(1));
+  page.hash = settings.toString();
+  return page.href;
+}
+
+function openSharedIcon() {
+  const settings = new URLSearchParams(location.hash.slice(1));
+  const item = iconRegistry.find(icon => icon.type !== 'ai' && icon.id === settings.get('icon'));
   if (!item) return;
-
-  const bundle = `<span role="img" aria-label="${escapeHtml(item.name)}" class="glyphhop-icon group">
-  ${item.svg}
-</span>
-
-<style>
-.glyphhop-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
-@media (prefers-reduced-motion: no-preference) {
-${item.css}
+  highlightStage(item.id);
+  customizeIcon(item.id, settings);
 }
-</style>`;
+
+function customizeIcon(id, settings = new URLSearchParams()) {
+  const item = iconRegistry.find(icon => icon.id === id);
+  const dialog = document.getElementById('export-dialog');
+  const size = document.getElementById('export-size');
+  const picker = document.getElementById('export-color');
+  const inherit = document.getElementById('inherit-color');
+  const source = document.getElementById('export-source');
+  const preview = document.getElementById('export-preview');
+  const sample = document.getElementById('export-sample');
+  const copy = document.getElementById('export-copy');
+  const share = document.getElementById('share-icon');
+  const feedback = document.getElementById('export-feedback');
+  const hex = settings.get('color') || '';
+  let color = /^[a-f0-9]{6}$/i.test(hex) ? '#' + hex : '';
+  document.getElementById('export-title').textContent = item.name;
+  document.getElementById('export-details').open = false;
+  const pixels = Number(settings.get('size'));
+  const validSize = Number.isInteger(pixels) && pixels >= Number(size.min) && pixels <= Number(size.max);
+  size.value = validSize ? pixels : size.defaultValue;
+  picker.value = color || picker.defaultValue;
+  share.hidden = item.type === 'ai';
+  sample.innerHTML = item.svg;
+
+  function updateExport() {
+    const svg = sample.firstElementChild;
+    svg.setAttribute('width', size.value);
+    svg.setAttribute('height', size.value);
+    svg.style.color = color;
+    // Put light ink on a dark preview while keeping the exported background transparent.
+    const [red, green, blue] = picker.value.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+    preview.dataset.dark = String(!!color && red * .299 + green * .587 + blue * .114 > 160);
+    document.getElementById('size-value').value = size.value + ' px';
+    document.getElementById('color-value').value = color || 'currentColor';
+    inherit.disabled = !color;
+    source.textContent = iconSnippet(item, size.value, color);
+    feedback.textContent = '';
+  }
+
+  preview.onclick = () => playPreview(preview);
+  size.oninput = updateExport;
+  picker.oninput = () => {
+    color = picker.value;
+    updateExport();
+  };
+  inherit.onclick = () => {
+    color = '';
+    picker.value = picker.defaultValue;
+    updateExport();
+  };
+  copy.onclick = () => copyText(source.textContent, copy, 'Copied ' + item.name + ' SVG', feedback);
+  document.getElementById('export-download').onclick = () => downloadSvg(item.name, source.textContent);
+  share.onclick = () => copyText(shareUrl(item.id, size.value, color), share, 'Copied preview link', feedback);
+  updateExport();
+  if (!dialog.open) dialog.showModal();
+}
+
+function copyIconCode(id, button) {
+  const item = iconRegistry.find(icon => icon.id === id);
+  if (!item) return;
+  return copyText(iconSnippet(item), button, `Copied ${item.name} SVG and CSS`);
+}
+
+async function copyText(text, button, message, feedback) {
   try {
-    await navigator.clipboard.writeText(bundle);
+    await navigator.clipboard.writeText(text);
     const glyph = button?.querySelector('use');
     if (glyph) {
       glyph.setAttribute('href', '#check');
       setTimeout(() => glyph.setAttribute('href', '#copy'), 1400);
     }
-    showToast(`Copied ${item.name} SVG and CSS`);
+    if (feedback) feedback.textContent = message;
+    else showToast(message);
   } catch {
     const dialog = document.getElementById('copy-dialog');
     const source = document.getElementById('copy-source');
-    source.value = bundle;
+    document.getElementById('copy-title').textContent = button.id === 'share-icon' ? 'Copy preview link' : 'Copy icon code';
+    source.value = text;
     dialog.showModal();
     source.focus();
     source.select();
@@ -1367,19 +1998,19 @@ function parseIconDesign(raw, id) {
     const scale = bounded(path.scale, 1, 0.1, 4);
     if (x || y || angle || scale !== 1) {
       rules.push(`.${part} { transform-box: fill-box; transform-origin: center; transition: transform 360ms ease; }
-:is(.group, .chat-preview-stage):hover .${part} { transform: translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale}); }`);
+.group:hover .${part} { transform: translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale}); }`);
     }
   }
   if (!rules.length) {
     rules.push(`.${id} { transition: transform 240ms ease; }
-:is(.group, .chat-preview-stage):hover .${id} { transform: translateY(-1px); }`);
+.group:hover .${id} { transform: translateY(-1px); }`);
   }
   return {
     is_icon_query: true,
     name: design.name.slice(0, 80) || 'Custom icon',
     description: typeof design.description === 'string' ? design.description.slice(0, 300) : '',
     typeName: 'Custom SVG',
-    svg: `<svg class="${id}" viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">${paths.join('')}</svg>`,
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><g class="${id}">${paths.join('')}</g></svg>`,
     css: rules.join('\n')
   };
 }
@@ -1452,8 +2083,8 @@ function simulateIconGeneration(prompt) {
       name: 'Coffee Mug',
       typeName: 'Beverage Vector',
       description: 'Coffee cup with dual rising steam lines animated on hover.',
-      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full coffee-icon"><path d="M3 5h8v5.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5z"/><path d="M11 6.5h1.5a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1-1.5 1.5H11"/><path class="steam-line steam-1" d="M5 3.5C5 2.5 6 2.5 6 1.5"/><path class="steam-line steam-2" d="M9 3.5C9 2.5 10 2.5 10 1.5"/></svg>`,
-      css: `.coffee-icon .steam-line { transform-box: view-box; transition: transform 500ms ease, opacity 500ms ease; opacity: 0.6; }\n.group:hover .coffee-icon .steam-1, .icon-card:hover .coffee-icon .steam-1, .chat-preview-stage:hover .coffee-icon .steam-1, .workbench-stage:hover .coffee-icon .steam-1 { animation: steam-rise 800ms ease-out infinite; }\n.group:hover .coffee-icon .steam-2, .icon-card:hover .coffee-icon .steam-2, .chat-preview-stage:hover .coffee-icon .steam-2, .workbench-stage:hover .coffee-icon .steam-2 { animation: steam-rise 800ms ease-out 250ms infinite; }\n@keyframes steam-rise { 0% { transform: translateY(0); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(-2px); opacity: 0; } }`
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="coffee-icon"><path d="M3 5h8v5.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5z"/><path d="M11 6.5h1.5a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1-1.5 1.5H11"/><path class="steam-line steam-1" d="M5 3.5C5 2.5 6 2.5 6 1.5"/><path class="steam-line steam-2" d="M9 3.5C9 2.5 10 2.5 10 1.5"/></svg>`,
+      css: `.steam-line { transform-box: view-box; transition: transform 500ms ease, opacity 500ms ease; opacity: 0.6; }\n.group:hover .steam-1 { animation: gh-steam-rise 800ms ease-out infinite; }\n.group:hover .steam-2 { animation: gh-steam-rise 800ms ease-out 250ms infinite; }\n@keyframes gh-steam-rise { 0% { transform: translateY(0); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(-2px); opacity: 0; } }`
     };
   }
   if (p.includes('rocket') || p.includes('launch') || p.includes('space') || p.includes('ship')) {
@@ -1462,8 +2093,8 @@ function simulateIconGeneration(prompt) {
       name: 'Rocket',
       typeName: 'Space Vector',
       description: 'Sleek rocket with hull lift and pulsing rocket flame animation.',
-      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full rocket-icon"><g class="rocket-hull"><path d="M8 1.5c-3 3-3 7-3 8.5h6c0-1.5 0-5.5-3-8.5z"/><circle cx="8" cy="6" r="1" fill="currentColor"/><path d="M5 10L3 12v1.5h2.5L7 12"/><path d="M11 10l2 2v1.5h-2.5L9 12"/></g><path class="rocket-flame" d="M6.8 10L8 13.5L9.2 10" stroke-width="1"/></svg>`,
-      css: `.rocket-hull, .rocket-flame { transform-box: view-box; transform-origin: 8px 8px; transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1); }\n.group:hover .rocket-hull, .icon-card:hover .rocket-hull, .chat-preview-stage:hover .rocket-hull, .workbench-stage:hover .rocket-hull { transform: translateY(-1.2px) scale(1.04); }\n.group:hover .rocket-flame, .icon-card:hover .rocket-flame, .chat-preview-stage:hover .rocket-flame, .workbench-stage:hover .rocket-flame { animation: rocket-blast 250ms ease-in-out infinite alternate; }\n@keyframes rocket-blast { from { transform: scaleY(0.7); opacity: 0.7; } to { transform: scaleY(1.4); opacity: 1; } }`
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="rocket-icon"><g class="rocket-hull"><path d="M8 1.5c-3 3-3 7-3 8.5h6c0-1.5 0-5.5-3-8.5z"/><circle cx="8" cy="6" r="1" fill="currentColor"/><path d="M5 10L3 12v1.5h2.5L7 12"/><path d="M11 10l2 2v1.5h-2.5L9 12"/></g><path class="rocket-flame" d="M6.8 10L8 13.5L9.2 10" stroke-width="1"/></svg>`,
+      css: `.rocket-hull, .rocket-flame { transform-box: view-box; transform-origin: 8px 8px; transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1); }\n.group:hover .rocket-hull { transform: translateY(-1.2px) scale(1.04); }\n.group:hover .rocket-flame { animation: gh-rocket-blast 250ms ease-in-out infinite alternate; }\n@keyframes gh-rocket-blast { from { transform: scaleY(0.7); opacity: 0.7; } to { transform: scaleY(1.4); opacity: 1; } }`
     };
   }
   if (p.includes('bell') || p.includes('notify') || p.includes('alert') || /\bring\b/.test(p)) {
@@ -1472,8 +2103,8 @@ function simulateIconGeneration(prompt) {
       name: 'Notification Bell',
       typeName: 'Alert Vector',
       description: 'Notification bell with a snappy side-to-side swing on hover.',
-      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full bell-icon"><g class="bell-body"><path d="M8 2a4.5 4.5 0 0 0-4.5 4.5c0 3-1.5 4-1.5 4.5h12c0-.5-1.5-1.5-1.5-4.5A4.5 4.5 0 0 0 8 2z"/><circle class="bell-clapper" cx="8" cy="13.2" r="0.8" fill="currentColor"/></g></svg>`,
-      css: `.bell-body { transform-box: view-box; transform-origin: 8px 2px; }\n.group:hover .bell-body, .icon-card:hover .bell-body, .chat-preview-stage:hover .bell-body, .workbench-stage:hover .bell-body { animation: bell-ring 600ms ease-in-out forwards; }\n@keyframes bell-ring { 0% { transform: rotate(0deg); } 20% { transform: rotate(-18deg); } 40% { transform: rotate(18deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(10deg); } 100% { transform: rotate(0deg); } }`
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="bell-icon"><g class="bell-body"><path d="M8 2a4.5 4.5 0 0 0-4.5 4.5c0 3-1.5 4-1.5 4.5h12c0-.5-1.5-1.5-1.5-4.5A4.5 4.5 0 0 0 8 2z"/><circle class="bell-clapper" cx="8" cy="13.2" r="0.8" fill="currentColor"/></g></svg>`,
+      css: `.bell-body { transform-box: view-box; transform-origin: 8px 2px; }\n.group:hover .bell-body { animation: gh-bell-ring 600ms ease-in-out forwards; }\n@keyframes gh-bell-ring { 0% { transform: rotate(0deg); } 20% { transform: rotate(-18deg); } 40% { transform: rotate(18deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(10deg); } 100% { transform: rotate(0deg); } }`
     };
   }
   if (p.includes('heart') || p.includes('love') || p.includes('like') || p.includes('favorite')) {
@@ -1482,8 +2113,8 @@ function simulateIconGeneration(prompt) {
       name: 'Heart',
       typeName: 'Symbol Vector',
       description: 'Heart icon with a rhythmic dual-beat pulse and fill transition.',
-      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full heart-icon"><path class="heart-shape" d="M8 13.5l-5.3-5.3a3.3 3.3 0 0 1 0-4.7 3.3 3.3 0 0 1 4.7 0L8 4.1l.6-.6a3.3 3.3 0 0 1 4.7 0 3.3 3.3 0 0 1 0 4.7L8 13.5z"/></svg>`,
-      css: `.heart-shape { transform-box: view-box; transform-origin: 8px 8px; }\n.group:hover .heart-shape, .icon-card:hover .heart-shape, .chat-preview-stage:hover .heart-shape, .workbench-stage:hover .heart-shape { animation: heart-beat 800ms cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }\n@keyframes heart-beat { 0% { transform: scale(1); } 14% { transform: scale(1.18); fill: currentColor; } 28% { transform: scale(1); } 42% { transform: scale(1.12); fill: currentColor; } 70% { transform: scale(1); fill: none; } }`
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="heart-icon"><path class="heart-shape" d="M8 13.5l-5.3-5.3a3.3 3.3 0 0 1 0-4.7 3.3 3.3 0 0 1 4.7 0L8 4.1l.6-.6a3.3 3.3 0 0 1 4.7 0 3.3 3.3 0 0 1 0 4.7L8 13.5z"/></svg>`,
+      css: `.heart-shape { transform-box: view-box; transform-origin: 8px 8px; }\n.group:hover .heart-shape { animation: gh-heart-beat 800ms cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }\n@keyframes gh-heart-beat { 0% { transform: scale(1); } 14% { transform: scale(1.18); fill: currentColor; } 28% { transform: scale(1); } 42% { transform: scale(1.12); fill: currentColor; } 70% { transform: scale(1); fill: none; } }`
     };
   }
   if (p.includes('bulb') || (!p.includes('lightning') && p.includes('light')) || p.includes('idea') || p.includes('lamp')) {
@@ -1492,8 +2123,8 @@ function simulateIconGeneration(prompt) {
       name: 'Lightbulb',
       typeName: 'Idea Vector',
       description: 'Lightbulb glowing warm terracotta with radiating sparks on hover.',
-      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full bulb-icon"><path class="bulb-glass" d="M8 2a4 4 0 0 0-4 4c0 1.7 1 2.8 1.5 3.5h5C11 8.8 12 7.7 12 6a4 4 0 0 0-4-4z"/><path d="M6 11.5h4 M6.8 13h2.4"/><path class="bulb-glow glow-1" d="M8 0.5v1" stroke-width="0.9"/><path class="bulb-glow glow-2" d="M2 3l.8.8" stroke-width="0.9"/><path class="bulb-glow glow-3" d="M14 3l-.8.8" stroke-width="0.9"/></svg>`,
-      css: `.bulb-glass, .bulb-glow { transform-box: view-box; transform-origin: 8px 6px; transition: all 300ms ease; }\n.bulb-glow { opacity: 0; transform: scale(0.6); }\n.group:hover .bulb-glass, .icon-card:hover .bulb-glass, .chat-preview-stage:hover .bulb-glass, .workbench-stage:hover .bulb-glass { stroke: #d9653b; fill: rgba(217, 101, 59, 0.12); transform: scale(1.05); }\n.group:hover .bulb-glow, .icon-card:hover .bulb-glow, .chat-preview-stage:hover .bulb-glow, .workbench-stage:hover .bulb-glow { opacity: 1; transform: scale(1.1); stroke: #d9653b; }`
+      svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="bulb-icon"><path class="bulb-glass" d="M8 2a4 4 0 0 0-4 4c0 1.7 1 2.8 1.5 3.5h5C11 8.8 12 7.7 12 6a4 4 0 0 0-4-4z"/><path d="M6 11.5h4 M6.8 13h2.4"/><path class="bulb-glow glow-1" d="M8 0.5v1" stroke-width="0.9"/><path class="bulb-glow glow-2" d="M2 3l.8.8" stroke-width="0.9"/><path class="bulb-glow glow-3" d="M14 3l-.8.8" stroke-width="0.9"/></svg>`,
+      css: `.bulb-glass, .bulb-glow { transform-box: view-box; transform-origin: 8px 6px; transition: all 300ms ease; }\n.bulb-glow { opacity: 0; transform: scale(0.6); }\n.group:hover .bulb-glass { stroke: #d9653b; fill: rgba(217, 101, 59, 0.12); transform: scale(1.05); }\n.group:hover .bulb-glow { opacity: 1; transform: scale(1.1); stroke: #d9653b; }`
     };
   }
 
@@ -1505,8 +2136,8 @@ function simulateIconGeneration(prompt) {
     name: 'Lightning Bolt',
     typeName: 'Power Vector',
     description: 'Dynamic lightning bolt with energy charge expansion and spark flash on hover.',
-    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="size-full bolt-icon"><path class="bolt-path" d="M8.5 1.5L3.5 9h4.5L7.5 14.5L12.5 7H8z"/></svg>`,
-    css: `.bolt-path { transform-box: view-box; transform-origin: 8px 8px; transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }\n.group:hover .bolt-path, .icon-card:hover .bolt-path, .chat-preview-stage:hover .bolt-path, .workbench-stage:hover .bolt-path { transform: scale(1.12); stroke: #d9653b; fill: rgba(217, 101, 59, 0.15); }`
+    svg: `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" class="bolt-icon"><path class="bolt-path" d="M8.5 1.5L3.5 9h4.5L7.5 14.5L12.5 7H8z"/></svg>`,
+    css: `.bolt-path { transform-box: view-box; transform-origin: 8px 8px; transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }\n.group:hover .bolt-path { transform: scale(1.12); stroke: #d9653b; fill: rgba(217, 101, 59, 0.15); }`
   };
 }
 
@@ -1567,11 +2198,12 @@ async function handleUserMessage() {
           </button>
           <details class="code-drawer">
             <summary>View SVG and CSS</summary>
-            <pre class="code-drawer-content">${escapeHtml(newIcon.svg + '\n\n<style>\n' + newIcon.css + '\n</style>')}</pre>
+            <pre class="code-drawer-content">${escapeHtml(iconSnippet(newIcon))}</pre>
           </details>
           <button class="btn-action primary" onclick="copyIconCode('${iconId}', this)">
             <svg width="14" height="14" aria-hidden="true"><use href="#copy"/></svg>Copy SVG + CSS
           </button>
+          <button class="btn-action" onclick="customizeIcon('${iconId}')">Customize</button>
         </div>`;
       appendMessage('assistant', bubbleHtml);
     }
@@ -1754,8 +2386,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
   iconRegistry.forEach(addIconToDock);
   highlightStage('sun');
+  document.getElementById('previous-icon').onclick = () => stepThroughDock(-1);
+  document.getElementById('next-icon').onclick = () => stepThroughDock(1);
   const stage = document.getElementById('workbench-active-stage');
   document.getElementById('play-motion').onclick = () => playPreview(stage);
+  document.getElementById('customize-current').onclick = () => customizeIcon(selectedIcon);
   const copy = document.getElementById('copy-current');
   copy.onclick = () => copyIconCode(selectedIcon, copy);
   document.getElementById('dynamic-icon-styles').textContent = studioStyles(iconRegistry.map(icon => icon.css).join('\n'));
@@ -1777,6 +2412,11 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   renderGallery();
   initKeyModal();
+  openSharedIcon();
+  window.addEventListener('hashchange', openSharedIcon);
+  document.getElementById('export-dialog').addEventListener('close', () => {
+    if (location.hash.startsWith('#icon=')) history.replaceState(null, '', location.pathname + location.search);
+  });
 
   const input = document.getElementById('chat-input');
   const btnSend = document.getElementById('btn-send');
