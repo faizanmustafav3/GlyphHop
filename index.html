@@ -245,6 +245,7 @@ svg { display: block; flex-shrink: 0; }
 .dock-label { color: #d3c7dc; white-space: nowrap; }
 .nav-list {
   min-width: 0;
+  flex: 1;
   display: flex;
   gap: 5px;
   overflow-x: auto;
@@ -268,6 +269,17 @@ svg { display: block; flex-shrink: 0; }
   border-color: #80738e;
   background: #51465e;
 }
+.dock-step {
+  flex: none;
+  width: 30px;
+  height: 32px;
+  border: 1px solid #695b79;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.dock-step:hover { background: #51465e; }
+#previous-icon svg { transform: rotate(180deg); }
 
 .library { margin-top: clamp(24px, 2.5vw, 40px); }
 .library-header {
@@ -782,6 +794,7 @@ svg { display: block; flex-shrink: 0; }
     <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5.5 5.5"/></g></symbol>
     <symbol id="play" viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3z" fill="currentColor"/></symbol>
+    <symbol id="chevron" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
     <symbol id="key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="9" r="4.8"/><path d="m11.6 12.4 8.5 8.5m-4.6-4.6 2.8-2.7m-.4 5.1 2.7-2.6"/></g></symbol>
   </defs>
 </svg>
@@ -822,7 +835,13 @@ svg { display: block; flex-shrink: 0; }
       </div>
       <div class="dock-container">
         <span class="dock-label">Preview</span>
+        <button class="dock-step" id="previous-icon" aria-label="Previous icon">
+          <svg width="15" height="15" aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
         <div class="nav-list" id="main-nav-dock" role="group" aria-label="Choose a preview icon"></div>
+        <button class="dock-step" id="next-icon" aria-label="Next icon">
+          <svg width="15" height="15" aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
       </div>
     </section>
 
@@ -1419,9 +1438,24 @@ function highlightStage(id) {
   stage.classList.remove('is-playing');
   document.getElementById('stage-icon-preview').innerHTML = item.svg;
   document.getElementById('stage-icon-name').textContent = item.name;
-  document.querySelectorAll('#main-nav-dock button').forEach(button => {
+  const dock = document.getElementById('main-nav-dock');
+  dock.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.iconId === id));
   });
+  // Keep the selection visible without scrolling the page away from the gallery.
+  const selected = dock.querySelector('[aria-pressed="true"]');
+  const bounds = dock.getBoundingClientRect();
+  const iconBounds = selected.getBoundingClientRect();
+  if (iconBounds.left < bounds.left || iconBounds.right > bounds.right) {
+    dock.scrollLeft += iconBounds.left - bounds.left - (dock.clientWidth - iconBounds.width) / 2;
+  }
+}
+
+function stepThroughDock(direction) {
+  const index = iconRegistry.findIndex(icon => icon.id === selectedIcon);
+  const next = (index + direction + iconRegistry.length) % iconRegistry.length;
+  highlightStage(iconRegistry[next].id);
+  playPreview(document.getElementById('workbench-active-stage'));
 }
 
 // Add an explicit playback state to the studio's hover rules for touch and keyboard controls.
@@ -1992,6 +2026,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
   iconRegistry.forEach(addIconToDock);
   highlightStage('sun');
+  document.getElementById('previous-icon').onclick = () => stepThroughDock(-1);
+  document.getElementById('next-icon').onclick = () => stepThroughDock(1);
   const stage = document.getElementById('workbench-active-stage');
   document.getElementById('play-motion').onclick = () => playPreview(stage);
   const copy = document.getElementById('copy-current');
