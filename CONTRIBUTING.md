@@ -16,6 +16,25 @@ Use `lineIcon(...)` for the collection’s 16 × 16 viewBox and rounded strokes.
 
 Find your icon by keyword and try **Play motion**. Change its size and color in **Customize**, then try **Copy link** in a new tab. Paste the SVG into a blank HTML page and check the resting shape, hover motion, and appearance with reduced motion enabled. A short recording can help reviewers see the timing you chose.
 
+## Build the icon pages
+
+The studio works by opening `index.html` directly. For changes to the library or icon pages, use Node.js 20 or newer and Chromium to generate the static files. The generator uses the studio’s own SVG exporter.
+
+1. Add a motion description, a usage tip and three related icon IDs in [scripts/descriptions.mjs](scripts/descriptions.mjs). An icon’s public path uses its `id` unless the registry entry sets a `slug`. Keep published paths stable.
+2. Edit the shared [page template](scripts/page.mjs), [styles](assets/icon.css) or [controls](assets/icon.js) as needed. The HTML under `icons/` is generated.
+3. Run these commands from the repository root.
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+npm run build
+npm run check
+```
+
+The build updates the homepage directory, individual pages and `sitemap.xml`. It creates any missing previews in `assets/social/`. Use `npm run cards` to refresh existing images after changing the artwork. Review the diff and include generated files with your changes.
+
+The check compares those files with the current library and opens every page in Chromium to test titles, canonical links, sharing metadata, mobile layout and SVG exports. When adding an icon, update the library count in the homepage description and README too.
+
 ## Suggest an idea
 
 [Open an issue](https://github.com/faizanmustafav3/GlyphHop/issues/new) with the icon’s resting shape and what you’d like to move. For a bug, include the browser, the steps you took, and what you saw.
