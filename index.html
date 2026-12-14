@@ -1591,7 +1591,19 @@ const iconRegistry = [
 let activeFilter = 'all';
 let searchQuery = '';
 const savedKey = 'glyphhop.saved-icons';
-const savedIcons = readSavedIcons();
+let savedIcons = readSavedIcons();
+
+// A shared preview may be opened in a second tab on the same device.
+window.addEventListener('storage', event => {
+  if (event.key !== savedKey && event.key !== null) return;
+  savedIcons = readSavedIcons();
+  if (activeFilter === 'saved') {
+    renderGallery();
+    return;
+  }
+  document.querySelectorAll('.save-icon').forEach(setSaveButton);
+  document.getElementById('saved-count').textContent = savedIcons.size;
+});
 
 function readSavedIcons() {
   try {
@@ -1623,14 +1635,13 @@ function toggleSaved(icon, button) {
     next.focus();
     return;
   }
-  setSaveButton(button, icon);
+  setSaveButton(button);
   document.getElementById('saved-count').textContent = savedIcons.size;
 }
 
-function setSaveButton(button, icon) {
-  const saved = savedIcons.has(icon.id);
+function setSaveButton(button) {
+  const saved = savedIcons.has(button.dataset.iconId);
   button.setAttribute('aria-pressed', String(saved));
-  button.setAttribute('aria-label', 'Save ' + icon.name);
   button.title = saved ? 'Remove from saved' : 'Save on this device';
 }
 
@@ -1746,9 +1757,11 @@ function renderGallery() {
     if (icon.type !== 'ai') {
       const save = document.createElement('button');
       save.className = 'save-icon';
+      save.dataset.iconId = icon.id;
+      save.setAttribute('aria-label', 'Save ' + icon.name);
       save.innerHTML = '<svg width="15" height="15" aria-hidden="true"><use href="#ribbon"/></svg>';
       save.onclick = () => toggleSaved(icon, save);
-      setSaveButton(save, icon);
+      setSaveButton(save);
       card.appendChild(save);
     }
     grid.appendChild(card);
