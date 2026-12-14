@@ -10,11 +10,11 @@ You can design an icon, improve keyboard and screen reader support, or help some
 
 ## Add an animated icon
 
-Find `const iconRegistry` in `index.html`. **Folder** is a small example with one moving part. Each entry has a unique `id`, a display `name`, a filter `type` such as `core` or `vector`, a short `typeName` shown on the card, inline `svg`, and its animation `css`.
+Find `const iconRegistry` in `index.html`. **Upload** is a small example with one moving part. Choose a unique, stable `id` such as `paper-plane`. Shared links and saved icons use this ID. Add a display `name`, a short `typeName` for the card, and a few `keywords` that someone might search for. Use `core` for interface actions, `media` for playback and recording, or `vector` for illustrations.
 
-Draw the icon in the collection’s 16 × 16 viewBox. Give the moving parts distinctive class names and put their hover rules and any keyframes in the entry’s `css`. GlyphHop uses those rules for **Play motion** and includes them in the copied snippet.
+Use `lineIcon(...)` for the collection’s 16 × 16 viewBox and rounded strokes. Give moving shapes distinctive class names and target them with a selector like `.group:hover .upload-arrow` in the entry’s `css`. Prefix any keyframe names with `gh-`. GlyphHop uses those rules for **Play motion** and embeds the animation in the exported SVG.
 
-Try the icon in the studio, then paste the export into an empty HTML page. Check the resting shape, hover motion, and appearance with reduced motion enabled. A short recording can help reviewers see the timing you chose.
+Find your icon by keyword and try **Play motion**. Change its size and color in **Customize**, then try **Copy link** in a new tab. Paste the SVG into a blank HTML page and check the resting shape, hover motion, and appearance with reduced motion enabled. A short recording can help reviewers see the timing you chose.
 
 ## Suggest an idea
 
