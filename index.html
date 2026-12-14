@@ -828,7 +828,7 @@ svg { display: block; flex-shrink: 0; }
 
     <section class="library" id="library" aria-labelledby="library-heading">
       <div class="library-header">
-        <div class="library-title"><h2 id="library-heading">Icon library</h2><span class="count" id="total-count" aria-label="Total icons">9</span></div>
+        <div class="library-title"><h2 id="library-heading">Icon library</h2><span class="count" id="total-count" aria-label="Total icons"></span></div>
         <label class="search-box">
           <svg width="15" height="15" aria-hidden="true"><use href="#search"/></svg>
           <input type="search" id="search-input" aria-label="Search icons" placeholder="Search icons…">
@@ -931,7 +931,10 @@ svg { display: block; flex-shrink: 0; }
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-// INITIAL ICON REGISTRY
+function lineIcon(shapes) {
+  return `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`;
+}
+
 const iconRegistry = [
   {
     id: 'projects',
@@ -1164,6 +1167,75 @@ const iconRegistry = [
     80%  { opacity: 1; }
     100% { opacity: 0; }
   }`
+  },
+  {
+    id: 'download',
+    name: 'Download',
+    type: 'core',
+    typeName: 'Drop into tray',
+    svg: lineIcon(`
+      <path d="M2 10.5v2A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-2"/>
+      <path class="download-arrow" d="M8 2v8m-3-3 3 3 3-3"/>`),
+    css: `.group:hover .download-arrow { animation: gh-drop 550ms ease-out; }
+    @keyframes gh-drop {
+      30% { transform: translateY(-1px); }
+      65% { transform: translateY(2px); }
+    }`
+  },
+  {
+    id: 'upload',
+    name: 'Upload',
+    type: 'core',
+    typeName: 'Arrow lift',
+    svg: lineIcon(`
+      <path d="M2 10.5v2A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-2"/>
+      <path class="upload-arrow" d="M8 11V3M5 6l3-3 3 3"/>`),
+    css: `.upload-arrow { transition: transform 300ms cubic-bezier(.2, 1.6, .4, 1); }
+    .group:hover .upload-arrow { transform: translateY(-1.6px); }`
+  },
+  {
+    id: 'duplicate',
+    name: 'Duplicate',
+    type: 'core',
+    typeName: 'Split sheets',
+    svg: lineIcon(`
+      <rect class="duplicate-back" x="2.5" y="2" width="8" height="9" rx="1.5"/>
+      <rect class="duplicate-front" x="5.5" y="5" width="8" height="9" rx="1.5"/>`),
+    css: `.duplicate-back, .duplicate-front { transition: transform 240ms ease; }
+    .group:hover .duplicate-back { transform: translate(-1px, -1px); }
+    .group:hover .duplicate-front { transform: translate(1px, 1px); }`
+  },
+  {
+    id: 'trash',
+    name: 'Trash',
+    type: 'core',
+    typeName: 'Lift the lid',
+    svg: lineIcon(`
+      <path d="m3.5 5.5.8 7.6a1 1 0 0 0 1 .9h5.4a1 1 0 0 0 1-.9l.8-7.6M6.5 7.5l.2 4m2.8-4-.2 4"/>
+      <path class="trash-lid" d="M2 4h12M6 4V2h4v2"/>`),
+    css: `.trash-lid { transform-origin: 3px 4px; transition: transform 260ms ease-out; }
+    .group:hover .trash-lid { transform: rotate(-12deg) translateY(-.3px); }`
+  },
+  {
+    id: 'bookmark',
+    name: 'Bookmark',
+    type: 'core',
+    typeName: 'Save a page',
+    svg: lineIcon(`
+      <path class="bookmark-ribbon" fill="currentColor" fill-opacity="0" d="M3.5 14V3.5A1.5 1.5 0 0 1 5 2h6a1.5 1.5 0 0 1 1.5 1.5V14L8 11z"/>`),
+    css: `.bookmark-ribbon { transition: fill-opacity 250ms ease, transform 300ms ease; }
+    .group:hover .bookmark-ribbon { fill-opacity: .35; transform: translateY(-1px); }`
+  },
+  {
+    id: 'archive',
+    name: 'Archive',
+    type: 'core',
+    typeName: 'Close the box',
+    svg: lineIcon(`
+      <path d="M3 6.5v6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-6M6.5 9h3"/>
+      <rect class="archive-cover" x="1.8" y="2" width="12.4" height="3" rx=".8"/>`),
+    css: `.archive-cover { transition: transform 320ms cubic-bezier(.3, 1.5, .6, 1); }
+    .group:hover .archive-cover { transform: translateY(1.5px); }`
   }
 ];
 
