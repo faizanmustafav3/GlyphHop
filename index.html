@@ -6,12 +6,12 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23322841%22%2F%3E%3Cg%20transform%3D%22translate%284%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23c2f6d8%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2014%209%204.5%209-4.5M3%2018l9%204.5%209-4.5%22%2F%3E%3Cpath%20d%3D%22m3%209.5%209-4.5%209%204.5-9%204.5z%22%20fill%3D%22%23c2f6d8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <meta name="theme-color" content="#322841">
   <title>GlyphHop — Free Animated SVG Icon Maker &amp; Library</title>
-  <meta name="description" content="Create, customize and download free animated SVG icons. Explore 27 icons with CSS hover animations, copy the code or design your own with optional AI.">
+  <meta name="description" content="Animate 2,000+ Lucide icons for free. Describe an icon, choose from 24 motions and download the SVG with embedded CSS. No API key required.">
   <meta name="author" content="Faizan Mustafa">
   <link rel="canonical" href="https://faizanmustafav3.github.io/GlyphHop/">
   <meta property="og:site_name" content="GlyphHop">
   <meta property="og:title" content="GlyphHop — Free Animated SVG Icon Maker &amp; Library">
-  <meta property="og:description" content="Preview 27 animated icons, customize the size and color, and take the SVG and CSS with you. Free and open source.">
+  <meta property="og:description" content="Explore 27 original icons or animate 2,000+ Lucide icons. Customize the size and color and take the SVG and CSS with you.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://faizanmustafav3.github.io/GlyphHop/">
   <meta property="og:image" content="https://faizanmustafav3.github.io/GlyphHop/assets/social/glyphhop.png">
@@ -576,9 +576,18 @@ svg { display: block; flex-shrink: 0; }
 .chat-textarea:focus-visible { outline: 0; }
 .compose-actions {
   display: flex;
+  align-items: center;
+  gap: 6px;
   justify-content: flex-end;
   margin-top: 6px;
 }
+#instant-motion { margin-right: auto; min-width: 0; background: #fff; padding-inline: 5px; }
+#instant-suggestions button { overflow-wrap: anywhere; min-width: 0; }
+#ai-setup { display: flex; align-items: center; gap: 8px; }
+#ai-start { color: var(--purple); font-weight: 700; text-align: left; }
+#ai-option { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+#use-local-ai { accent-color: var(--purple); margin: 0; }
+.icon-credit { margin-top: 9px; font-size: 11px; color: var(--muted); }
 .btn-send, .btn-action.primary {
   color: white;
   background: var(--purple);
@@ -639,13 +648,14 @@ svg { display: block; flex-shrink: 0; }
   padding: 14px;
   border-top: 1px solid var(--line);
   background: #faf9fc;
-  max-height: clamp(180px, 35vh, 440px);
+  max-height: clamp(305px, 38vh, 440px);
   overflow: auto;
   scrollbar-width: thin;
 }
 .msg-row + .msg-row { margin-top: 10px; }
 .msg-row { display: flex; min-width: 0; }
 .msg-row.user { justify-content: flex-end; }
+.msg-row.assistant .msg-body { width: 100%; }
 .msg-body { min-width: 0; max-width: 100%; }
 .msg-bubble {
   font-size: 12px;
@@ -665,6 +675,7 @@ svg { display: block; flex-shrink: 0; }
   border-radius: 12px;
 }
 .chat-icon-title h4 { font: 700 18px/1.2 var(--display); }
+.chat-icon-card .btn-action { margin-top: 3px; }
 .chat-icon-title p { margin-top: 3px; color: var(--muted); }
 .chat-preview-stage {
   width: 100%;
@@ -1035,18 +1046,29 @@ svg { display: block; flex-shrink: 0; }
       <div class="mode-row">
         <label class="field-label" for="chat-input">Describe your icon</label>
         <select class="model-select" id="model-select" aria-label="Generation mode">
-          <option value="preset">Presets</option><option value="live">My provider</option>
+          <option value="instant">Instant</option><option value="preset">Presets</option><option value="live">My provider</option>
         </select>
       </div>
       <div class="chat-input-wrapper">
         <textarea class="chat-textarea" id="chat-input" required aria-describedby="mode-help" rows="2" placeholder="Try a bell, rocket, or coffee cup…"></textarea>
         <div class="compose-actions">
+          <select class="model-select" id="instant-motion" aria-label="Animation style">
+            <option value="">Auto motion</option>
+          </select>
           <button class="btn-send" id="btn-send"><svg width="14" height="14" aria-hidden="true"><use href="#spark"/></svg>Generate</button>
         </div>
       </div>
       <p class="mode-help" id="mode-help"></p>
+      <div id="instant-tools">
+        <div id="ai-setup" class="mode-help" hidden>
+          <label id="ai-option" hidden><input type="checkbox" id="use-local-ai"> Interpret with browser AI</label>
+          <button id="ai-start" hidden></button>
+          <span id="ai-status" role="status"></span>
+        </div>
+      </div>
       <h3 class="field-label preset-title" id="examples-heading">Try a preset</h3>
       <div class="quick-tags-container" id="preset-list" aria-labelledby="examples-heading"></div>
+      <div class="quick-tags-container" id="instant-suggestions" aria-labelledby="examples-heading" hidden></div>
     </div>
     <div class="chat-messages" id="chat-messages" role="log" aria-label="Icon maker results" aria-live="polite"></div>
     <p class="maker-note">Built by <a href="https://github.com/faizanmustafav3">Faizan Mustafa</a></p>
@@ -1147,6 +1169,7 @@ svg { display: block; flex-shrink: 0; }
 <!-- Toast Message -->
 <div class="toast" id="toast" role="status"></div>
 
+<script src="assets/instant.js" defer></script>
 <script>
 function lineIcon(shapes) {
   return `<svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`;
@@ -1868,6 +1891,11 @@ function iconSnippet(item, size = 20, color = '') {
   const style = document.createElementNS(svg.namespaceURI, 'style');
   style.textContent = `\n@media (prefers-reduced-motion: no-preference) {\n${css}\n}\n`;
   svg.prepend(style);
+  if (item.notice) {
+    const metadata = document.createElementNS(svg.namespaceURI, 'metadata');
+    metadata.textContent = item.notice;
+    svg.append(metadata);
+  }
   return new XMLSerializer().serializeToString(svg);
 }
 
@@ -2128,7 +2156,8 @@ async function requestModel(config, instructions, prompt, signal) {
   return result;
 }
 
-async function callAI(prompt, mode, id) {
+async function callAI(prompt, mode, id, selection) {
+  if (mode === 'instant') return instantMaker.generate(prompt, id, selection);
   if (mode === 'preset') return simulateIconGeneration(prompt);
   const config = connections.get(activeProvider);
   if (!config) throw new Error('Connect a provider to generate a custom icon.');
@@ -2213,7 +2242,7 @@ function simulateIconGeneration(prompt) {
 }
 
 // UI CHAT MANAGEMENT
-async function handleUserMessage() {
+async function handleUserMessage(selection) {
   const input = document.getElementById('chat-input');
   const text = input.value.trim();
   if (document.getElementById('btn-send').disabled) return;
@@ -2226,6 +2255,7 @@ async function handleUserMessage() {
 
   input.value = '';
   input.style.height = 'auto';
+  window.instantMaker?.suggest();
 
   appendMessage('user', `<p>${escapeHtml(text)}</p>`);
 
@@ -2239,7 +2269,7 @@ async function handleUserMessage() {
   const iconId = 'gh-' + Array.from(crypto.getRandomValues(new Uint32Array(2)), n => n.toString(36)).join('-');
 
   try {
-    const res = await callAI(text, mode, iconId);
+    const res = await callAI(text, mode, iconId, selection);
     const loadingElem = document.getElementById(loadingId);
     if (loadingElem) loadingElem.remove();
 
@@ -2252,10 +2282,12 @@ async function handleUserMessage() {
         type: 'ai',
         typeName: res.typeName || 'AI Vector',
         svg: res.svg,
-        css: res.css
+        css: res.css,
+        notice: res.notice
       };
 
       injectNewIcon(newIcon);
+      playPreview(document.getElementById('workbench-active-stage'));
 
       const bubbleHtml = `
         <div class="chat-icon-card">
@@ -2275,13 +2307,15 @@ async function handleUserMessage() {
             <svg width="14" height="14" aria-hidden="true"><use href="#copy"/></svg>Copy SVG + CSS
           </button>
           <button class="btn-action" onclick="customizeIcon('${iconId}')">Customize</button>
+          ${res.notice ? '<p class="icon-credit"><a href="assets/lucide-LICENSE.txt" target="_blank" rel="noopener">Lucide via Iconify</a> · License included in SVG</p>' : ''}
         </div>`;
       appendMessage('assistant', bubbleHtml);
     }
   } catch (err) {
     const loadingElem = document.getElementById(loadingId);
     if (loadingElem) loadingElem.remove();
-    appendMessage('assistant', `<p style="color:#d63031;">Generation failed: ${escapeHtml(err.message)}</p><p style="font-size:11.5px; color:var(--muted);">Open Connect API to review your connection.</p>`);
+    appendMessage('assistant', `<p style="color:#a92e31;">${escapeHtml(err.message)}</p>` +
+      (mode === 'live' ? '<p>Open Connect API to review your connection.</p>' : ''));
   } finally {
     btnSend.disabled = false;
   }
@@ -2296,6 +2330,13 @@ function appendMessage(role, html, id = null) {
   row.innerHTML = `<div class="msg-body"><div class="msg-bubble">${html}</div></div>`;
   container.appendChild(row);
   container.scrollTop = container.scrollHeight;
+  if (role === 'assistant' && !id) {
+    const preview = row.querySelector('.chat-preview-stage');
+    if (preview) playPreview(preview);
+    if (container.getBoundingClientRect().bottom > innerHeight) {
+      row.scrollIntoView({ block: 'nearest' });
+    }
+  }
 }
 
 function sendQuickPrompt(promptText) {
@@ -2342,13 +2383,18 @@ function initKeyModal() {
 
   function updateMode() {
     const live = mode.value === 'live';
-    document.getElementById('mode-help').textContent = live
-      ? 'Generating with ' + connections.get(activeProvider).model + '.'
-      : 'Presets run locally. Connect API for custom designs.';
-    document.getElementById('examples-heading').textContent = live ? 'Try a prompt' : 'Try a preset';
-    mode.options[1].textContent = connections.has(activeProvider) ? providers[activeProvider].name : 'My provider';
+    const instant = mode.value === 'instant';
+    document.getElementById('instant-motion').hidden = !instant;
+    document.getElementById('instant-tools').hidden = !instant;
+    document.getElementById('mode-help').textContent = instant
+      ? 'Search 2,000+ Lucide icons locally. No API key needed.'
+      : live ? 'Generating with ' + connections.get(activeProvider).model + '.' : 'Six presets run locally, even offline.';
+    document.getElementById('examples-heading').textContent = live || instant ? 'Try a prompt' : 'Try a preset';
+    mode.querySelector('[value="live"]').textContent = connections.has(activeProvider) ? providers[activeProvider].name : 'My provider';
     document.getElementById('key-status-dot').classList.toggle('active', live);
-    document.getElementById('chat-input').placeholder = live ? 'Describe an icon and how it should move…' : 'Try a bell, rocket, or coffee cup…';
+    document.getElementById('chat-input').placeholder = instant ? 'Try a bouncing shopping cart or a spinning gear…'
+      : live ? 'Describe an icon and how it should move…' : 'Try a bell, rocket, or coffee cup…';
+    window.instantMaker?.suggest();
   }
 
   function resetTest() {
@@ -2396,9 +2442,11 @@ function initKeyModal() {
   provider.onchange = loadFields;
   endpoint.addEventListener('input', () => { key.value = ''; });
   form.addEventListener('input', resetTest);
+  let localMode = mode.value;
   mode.onchange = () => {
+    if (mode.value !== 'live') localMode = mode.value;
     if (mode.value === 'live' && !connections.has(activeProvider)) {
-      mode.value = 'preset';
+      mode.value = localMode;
       openSettings();
     }
     updateMode();
@@ -2420,7 +2468,7 @@ function initKeyModal() {
   document.getElementById('btn-clear-keys').onclick = () => {
     connections.clear();
     activeProvider = 'openai';
-    mode.value = 'preset';
+    mode.value = localMode;
     updateMode();
     modal.close();
     showToast('Connections cleared');
@@ -2482,6 +2530,8 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('preset-list').appendChild(button);
   }
   renderGallery();
+  if (window.instantMaker) instantMaker.init();
+  else document.querySelector('#model-select [value="instant"]').remove();
   initKeyModal();
   openSharedIcon();
   window.addEventListener('hashchange', openSharedIcon);
@@ -2521,7 +2571,7 @@ window.addEventListener('DOMContentLoaded', () => {
     input.style.height = Math.min(input.scrollHeight, 120) + 'px';
   });
 
-  btnSend.addEventListener('click', handleUserMessage);
+  btnSend.addEventListener('click', () => handleUserMessage());
 });
 </script>
 
