@@ -141,7 +141,7 @@ svg { display: block; flex-shrink: 0; }
   color: #e3dfe9;
   margin: 14px 0 18px;
 }
-.hero-actions { flex-wrap: wrap; gap: 10px; }
+.hero-actions { flex-wrap: wrap; gap: 8px; }
 .hero-button {
   gap: 7px;
   border-radius: 9px;
@@ -150,7 +150,7 @@ svg { display: block; flex-shrink: 0; }
   font-weight: 750;
   min-height: 37px;
 }
-.play-button { background: var(--mint); color: #21362c; }
+.play-button { background: var(--mint); color: #21362c; border: 1px solid transparent; }
 .play-button:hover { background: #e0ffe9; }
 .hero-copy { color: #faf6ff; border: 1px solid #8e819d; }
 .hero-copy:hover { background: #50465f; }
@@ -479,7 +479,8 @@ svg { display: block; flex-shrink: 0; }
   background: #f0ecf8;
   border-bottom: 1px solid var(--line);
 }
-.maker-heading { gap: 9px; }
+.maker-heading { gap: 9px; white-space: nowrap; }
+#btn-open-keys { white-space: nowrap; }
 .ai-badge-icon {
   width: 30px;
   height: 30px;
@@ -722,6 +723,8 @@ svg { display: block; flex-shrink: 0; }
 .export-field .btn-action:disabled { cursor: default; }
 #export-title { overflow-wrap: anywhere; }
 #export-dialog .code-drawer { margin: 0; }
+#export-dialog .modal-footer { gap: 8px; }
+#export-dialog .modal-footer button { flex: auto; }
 #export-feedback:not(:empty) { margin-top: 10px; }
 .modal-body { display: grid; gap: 12px; }
 .modal-body p, .modal-box > p, .modal-box small {
@@ -770,6 +773,21 @@ svg { display: block; flex-shrink: 0; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (min-width: 901px) and (max-height: 730px) { .chatbot-panel { position: static; } }
+@media (min-width: 901px) and (min-height: 731px) {
+  .chatbot-panel { max-height: calc(100dvh - 100px); overflow-y: auto; }
+}
+@media (min-width: 901px) and (max-width: 1230px), (min-width: 621px) and (max-width: 820px) {
+  .hero-button { padding-inline: 8px; }
+  .hero-actions { gap: 6px; }
+  .hero-copy svg { display: none; }
+  .hero-body { grid-template-columns: 1.45fr 1fr; }
+}
+@media (min-width: 901px) and (max-width: 1230px), (max-width: 360px) {
+  .chat-header { padding-inline: 12px; }
+  .chat-header h2 { font-size: 20px; }
+  .maker-heading { gap: 6px; }
+  #btn-open-keys { padding-inline: 8px; }
+}
 @media (max-width: 900px) {
   .app-layout { grid-template-columns: minmax(0, 1fr); }
   .chatbot-panel { position: static; }
@@ -820,12 +838,30 @@ svg { display: block; flex-shrink: 0; }
   .icon-card-info { padding: 8px; }
   .quick-tags-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 360px) {
+@media (max-width: 460px) {
+  #export-dialog .modal-footer button { padding-inline: 8px; font-size: 11.5px; }
+  #export-dialog .modal-footer svg { display: none; }
+  .export-field { gap: 8px; }
+  .export-field label { min-width: 34px; }
+  .export-field .btn-action { font-size: 11px; padding-inline: 7px; }
+}
+@media (max-width: 377px) {
+  .brand-title { font-size: 21px; }
+  .brand-group { gap: 6px; }
   .header-nav { gap: 8px; }
+  .header-nav a { white-space: nowrap; font-size: 11px; }
+  .hero-copy svg { display: none; }
+  .hero-button { padding-inline: 7px; }
+  .workbench-info h1 { font-size: 28px; }
+  #export-dialog { padding-inline: 14px; }
+  #export-dialog .export-field { gap: 5px; }
+  #export-dialog .export-field output { font-size: 10.5px; }
+  #export-dialog .export-field .btn-action { padding-inline: 5px; }
+  #export-dialog .modal-footer { gap: 4px; }
+  #export-dialog .modal-footer button { padding-inline: 6px; font-size: 11px; }
   .wrap { padding-inline: 11px; }
   .icon-card-info { gap: 3px; }
   .tab-btn { padding-inline: 8px; }
-  .chat-header { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
