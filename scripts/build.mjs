@@ -5,6 +5,7 @@ import { descriptions } from './descriptions.mjs';
 import { iconPage, escape } from './page.mjs';
 import { captureCards } from './cards.mjs';
 import { checkPages } from './check.mjs';
+import { buildCatalog } from './catalog.mjs';
 
 const root = new URL('../', import.meta.url);
 const checking = process.argv.includes('--check');
@@ -27,6 +28,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.route(/^https?:/, route => route.abort());
   await page.goto(new URL('index.html', root).href);
+  await publish('assets/lucide.js', await buildCatalog(page));
   const { icons, home, repo, mark, fonts, favicon } = await page.evaluate(() => ({
     icons: iconRegistry.map(icon => ({
       id: icon.id, name: icon.name, slug: icon.slug || icon.id, path: iconPath(icon), svg: icon.svg,
