@@ -1,10 +1,22 @@
-# GlyphHop
+# GlyphHop — Free animated SVG icon maker and library
 
-GlyphHop is an animated SVG icon studio by [Faizan Mustafa](https://github.com/faizanmustafav3). Pick from 27 icons, adjust the size and color, and take the animation with you as a single SVG with embedded CSS.
+GlyphHop is an open-source animated icon maker by [Faizan Mustafa](https://github.com/faizanmustafav3). Customize 27 SVG icons and download each one with its CSS hover animation built in. The library and six design presets work in your browser without an account or API key.
 
 **[Try GlyphHop](https://faizanmustafav3.github.io/GlyphHop/)** · [Preview a purple equalizer](https://faizanmustafav3.github.io/GlyphHop/#icon=equalizer&size=64&color=6243bf)
 
-![GlyphHop’s motion playground, pastel icon gallery, and icon maker](assets/glyphhop-studio.png)
+![GlyphHop’s animated SVG preview, icon library and icon maker](assets/glyphhop-studio.png)
+
+## Try an animated icon
+
+Open an icon to see its motion, change the color and size, and copy the SVG code. You can also click any built-in icon’s name in the library to get its page.
+
+| Icon | Motion |
+| --- | --- |
+| [Download](https://faizanmustafav3.github.io/GlyphHop/icons/animated-download/) | The arrow drops into a tray. |
+| [Menu](https://faizanmustafav3.github.io/GlyphHop/icons/animated-menu/) | Three lines turn into a close symbol. |
+| [Clock](https://faizanmustafav3.github.io/GlyphHop/icons/animated-clock/) | Both hands advance around the dial. |
+| [Equalizer](https://faizanmustafav3.github.io/GlyphHop/icons/animated-equalizer/) | Five bars pulse at different intervals. |
+| [Clover the Cow](https://faizanmustafav3.github.io/GlyphHop/icons/animated-cow/) | Clover twitches her ears and chews. |
 
 ## Find and export an icon
 
@@ -42,7 +54,9 @@ The browser sends prompts and credentials directly to the displayed endpoint. Us
 
 ## Host the studio
 
-Publish the project root to a static host. For a GitHub Pages project site, serve the root of your publishing branch. GlyphHop uses the repository name in the default Pages URL to link the **Star on GitHub** button in the header to that repository. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+Publish the project root to a static host. The icon pages, sharing previews and [sitemap](https://faizanmustafav3.github.io/GlyphHop/sitemap.xml) are checked in, so a [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) deployment from the root of `main` needs no build command.
+
+For a different public site, update the absolute site URLs in the head of `index.html` and [regenerate the pages](CONTRIBUTING.md#build-the-icon-pages). Keep the trailing slash on the home canonical URL. The generator uses it for every icon URL and sitemap entry.
 
 ## Contribute
 
