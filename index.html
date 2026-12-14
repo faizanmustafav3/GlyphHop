@@ -1036,6 +1036,7 @@ svg { display: block; flex-shrink: 0; }
         <path d="M2 11v2.5h12V11M8 2v8m-3-3 3 3 3-3"/>
       </svg>Download SVG
     </button>
+    <button type="button" class="btn-action" id="share-icon">Copy link</button>
   </div>
   <p id="export-feedback" role="status"></p>
 </dialog>
@@ -1045,8 +1046,8 @@ svg { display: block; flex-shrink: 0; }
     <h2 id="copy-title">Copy icon code</h2>
     <button type="button" class="btn-icon" onclick="this.closest('dialog').close()" aria-label="Close code">✕</button>
   </div>
-  <p>Select and copy the snippet into your HTML.</p>
-  <textarea id="copy-source" readonly aria-label="Icon HTML and CSS" rows="10"></textarea>
+  <p>Select the text below and copy it manually.</p>
+  <textarea id="copy-source" readonly aria-labelledby="copy-title" rows="10"></textarea>
 </dialog>
 
 <!-- Toast Message -->
@@ -1760,7 +1761,25 @@ function downloadSvg(name, text) {
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
 
-function customizeIcon(id) {
+function shareUrl(id, size, color) {
+  const page = location.protocol === 'file:'
+    ? new URL('https://faizanmustafav3.github.io/GlyphHop/')
+    : new URL(location.pathname, location.origin);
+  const settings = new URLSearchParams({ icon: id, size });
+  if (color) settings.set('color', color.slice(1));
+  page.hash = settings.toString();
+  return page.href;
+}
+
+function openSharedIcon() {
+  const settings = new URLSearchParams(location.hash.slice(1));
+  const item = iconRegistry.find(icon => icon.type !== 'ai' && icon.id === settings.get('icon'));
+  if (!item) return;
+  highlightStage(item.id);
+  customizeIcon(item.id, settings);
+}
+
+function customizeIcon(id, settings = new URLSearchParams()) {
   const item = iconRegistry.find(icon => icon.id === id);
   const dialog = document.getElementById('export-dialog');
   const size = document.getElementById('export-size');
@@ -1770,12 +1789,17 @@ function customizeIcon(id) {
   const preview = document.getElementById('export-preview');
   const sample = document.getElementById('export-sample');
   const copy = document.getElementById('export-copy');
+  const share = document.getElementById('share-icon');
   const feedback = document.getElementById('export-feedback');
-  let color = '';
+  const hex = settings.get('color') || '';
+  let color = /^[a-f0-9]{6}$/i.test(hex) ? '#' + hex : '';
   document.getElementById('export-title').textContent = item.name;
   document.getElementById('export-details').open = false;
-  size.value = size.defaultValue;
-  picker.value = picker.defaultValue;
+  const pixels = Number(settings.get('size'));
+  const validSize = Number.isInteger(pixels) && pixels >= Number(size.min) && pixels <= Number(size.max);
+  size.value = validSize ? pixels : size.defaultValue;
+  picker.value = color || picker.defaultValue;
+  share.hidden = item.type === 'ai';
   sample.innerHTML = item.svg;
 
   function updateExport() {
@@ -1806,8 +1830,9 @@ function customizeIcon(id) {
   };
   copy.onclick = () => copyText(source.textContent, copy, 'Copied ' + item.name + ' SVG', feedback);
   document.getElementById('export-download').onclick = () => downloadSvg(item.name, source.textContent);
+  share.onclick = () => copyText(shareUrl(item.id, size.value, color), share, 'Copied preview link', feedback);
   updateExport();
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
 }
 
 function copyIconCode(id, button) {
@@ -1829,6 +1854,7 @@ async function copyText(text, button, message, feedback) {
   } catch {
     const dialog = document.getElementById('copy-dialog');
     const source = document.getElementById('copy-source');
+    document.getElementById('copy-title').textContent = button.id === 'share-icon' ? 'Copy preview link' : 'Copy icon code';
     source.value = text;
     dialog.showModal();
     source.focus();
@@ -2337,6 +2363,11 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   renderGallery();
   initKeyModal();
+  openSharedIcon();
+  window.addEventListener('hashchange', openSharedIcon);
+  document.getElementById('export-dialog').addEventListener('close', () => {
+    if (location.hash.startsWith('#icon=')) history.replaceState(null, '', location.pathname + location.search);
+  });
 
   const input = document.getElementById('chat-input');
   const btnSend = document.getElementById('btn-send');
