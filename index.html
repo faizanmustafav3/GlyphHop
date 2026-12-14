@@ -371,11 +371,10 @@ svg { display: block; flex-shrink: 0; }
   filter: drop-shadow(0 1px 1px #ffffff60);
 }
 .icon-card-preview:focus-visible { outline-offset: -4px; }
-.save-icon {
+.save-icon, .edit-icon {
   position: absolute;
   fill: none;
   top: 6px;
-  right: 6px;
   width: 30px;
   height: 30px;
   padding: 0;
@@ -384,7 +383,9 @@ svg { display: block; flex-shrink: 0; }
   color: var(--tile-ink);
   border-radius: 8px;
 }
-.save-icon:hover, .save-icon[aria-pressed="true"] { background: #ffffffc9; }
+.save-icon { right: 6px; }
+.edit-icon { left: 6px; }
+.save-icon:hover, .edit-icon:hover, .save-icon[aria-pressed="true"] { background: #ffffffc9; }
 .save-icon[aria-pressed="true"] { color: var(--purple); fill: currentColor; }
 .tone-violet {
   --tile: #e8e2fa;
@@ -685,6 +686,43 @@ svg { display: block; flex-shrink: 0; }
   margin-bottom: 15px;
 }
 .modal-header h2 { font-size: 23px; }
+.export-preview {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 172px;
+  width: 100%;
+  background: radial-gradient(#d6cede .9px, transparent 1px) center / 12px 12px, #f6f3fb;
+  border-radius: 12px;
+}
+.export-preview[data-dark="true"] {
+  color: white;
+  background: radial-gradient(#53495f .9px, transparent 1px) center / 12px 12px, var(--plum);
+}
+.export-hint {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  bottom: 10px;
+  font-size: 11px;
+}
+.export-options { display: grid; gap: 16px; padding-top: 18px; }
+.export-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.export-field label { min-width: 44px; font-weight: 700; font-size: 13px; }
+#export-size { flex: 1; min-width: 80px; accent-color: var(--purple); }
+#export-color { width: 32px; height: 30px; padding: 0; cursor: pointer; border: 0; background: transparent; }
+.export-field output { font: 500 12px var(--font-mono); color: var(--muted); }
+.export-field .btn-action { margin-left: auto; }
+.export-field .btn-action:disabled { cursor: default; }
+#export-title { overflow-wrap: anywhere; }
+#export-dialog .code-drawer { margin: 0; }
+#export-feedback:not(:empty) { margin-top: 10px; }
 .modal-body { display: grid; gap: 12px; }
 .modal-body p, .modal-box > p, .modal-box small {
   color: var(--muted);
@@ -812,6 +850,12 @@ svg { display: block; flex-shrink: 0; }
     <symbol id="play" viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3z" fill="currentColor"/></symbol>
     <symbol id="chevron" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
     <symbol id="ribbon" viewBox="0 0 16 16"><path d="M3.5 14V3.5A1.5 1.5 0 0 1 5 2h6a1.5 1.5 0 0 1 1.5 1.5V14L8 11z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+    <symbol id="tune" viewBox="0 0 16 16">
+      <g stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.3">
+        <path d="M1.5 4.5H4m4 0h6.5m-13 7H8m4 0h2.5"/>
+        <circle cx="6" cy="4.5" r="1.8"/><circle cx="10" cy="11.5" r="1.8"/>
+      </g>
+    </symbol>
     <symbol id="key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="9" r="4.8"/><path d="m11.6 12.4 8.5 8.5m-4.6-4.6 2.8-2.7m-.4 5.1 2.7-2.6"/></g></symbol>
   </defs>
 </svg>
@@ -841,6 +885,7 @@ svg { display: block; flex-shrink: 0; }
           <p>Pick an icon, play its motion, and copy the SVG and CSS into your project.</p>
           <div class="hero-actions">
             <button class="hero-button play-button" id="play-motion"><svg width="13" height="13" aria-hidden="true"><use href="#play"/></svg>Play motion</button>
+            <button class="hero-button hero-copy" id="customize-current"><svg width="14" height="14" aria-hidden="true"><use href="#tune"/></svg>Customize</button>
             <button class="hero-button hero-copy" id="copy-current"><svg width="14" height="14" aria-hidden="true"><use href="#copy"/></svg>Copy code</button>
           </div>
         </div>
@@ -954,6 +999,40 @@ svg { display: block; flex-shrink: 0; }
       <button class="btn-action primary" type="submit">Use provider</button>
     </div>
   </form>
+</dialog>
+
+<dialog class="modal-box" id="export-dialog" aria-labelledby="export-title">
+  <div class="modal-header">
+    <h2 id="export-title"></h2>
+    <button class="btn-icon" type="button" onclick="this.closest('dialog').close()" aria-label="Close customization">✕</button>
+  </div>
+  <button class="export-preview group" id="export-preview" type="button">
+    <span aria-hidden="true" id="export-sample"></span>
+    <span class="export-hint"><svg width="12" height="12" aria-hidden="true"><use href="#play"/></svg>Play motion</span>
+  </button>
+  <div class="export-options">
+    <div class="export-field">
+      <label for="export-size">Size</label>
+      <input type="range" id="export-size" min="12" max="96" value="20">
+      <output for="export-size" id="size-value"></output>
+    </div>
+    <div class="export-field">
+      <label for="export-color">Color</label>
+      <input type="color" id="export-color" value="#242134">
+      <output for="export-color" id="color-value"></output>
+      <button type="button" class="btn-action" id="inherit-color">Use text color</button>
+    </div>
+    <details class="code-drawer" id="export-details">
+      <summary>View SVG and CSS</summary>
+      <pre class="code-drawer-content" id="export-source" tabindex="0"></pre>
+    </details>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn-action primary" id="export-copy">
+      <svg width="14" height="14" aria-hidden="true"><use href="#copy"/></svg>Copy SVG
+    </button>
+  </div>
+  <p id="export-feedback" role="status"></p>
 </dialog>
 
 <dialog class="modal-box" id="copy-dialog" aria-labelledby="copy-title">
@@ -1604,6 +1683,9 @@ function renderGallery() {
     card.onmouseenter = () => highlightStage(icon.id);
     card.innerHTML = `
       <button class="icon-card-preview" aria-label="Play ${escapeHtml(icon.name)} animation">${icon.svg}</button>
+      <button class="edit-icon" aria-label="Customize ${escapeHtml(icon.name)}" title="Customize">
+        <svg width="15" height="15" aria-hidden="true"><use href="#tune"/></svg>
+      </button>
       <div class="icon-card-info">
         <div><div class="icon-card-name">${escapeHtml(icon.name)}</div><div class="icon-card-type">${escapeHtml(icon.typeName)}</div></div>
         <button class="icon-card-btn" aria-label="Copy SVG and CSS for ${escapeHtml(icon.name)}" title="Copy SVG + CSS">
@@ -1616,6 +1698,7 @@ function renderGallery() {
       playPreview(card);
       playPreview(document.getElementById('workbench-active-stage'));
     };
+    card.querySelector('.edit-icon').onclick = () => customizeIcon(icon.id);
     const copy = card.querySelector('.icon-card-btn');
     copy.onclick = () => copyIconCode(icon.id, copy);
     if (icon.type !== 'ai') {
@@ -1662,22 +1745,75 @@ function iconSnippet(item, size = 20, color = '') {
   return new XMLSerializer().serializeToString(svg);
 }
 
-async function copyIconCode(id, button) {
+function customizeIcon(id) {
+  const item = iconRegistry.find(icon => icon.id === id);
+  const dialog = document.getElementById('export-dialog');
+  const size = document.getElementById('export-size');
+  const picker = document.getElementById('export-color');
+  const inherit = document.getElementById('inherit-color');
+  const source = document.getElementById('export-source');
+  const preview = document.getElementById('export-preview');
+  const sample = document.getElementById('export-sample');
+  const copy = document.getElementById('export-copy');
+  const feedback = document.getElementById('export-feedback');
+  let color = '';
+  document.getElementById('export-title').textContent = item.name;
+  document.getElementById('export-details').open = false;
+  size.value = size.defaultValue;
+  picker.value = picker.defaultValue;
+  sample.innerHTML = item.svg;
+
+  function updateExport() {
+    const svg = sample.firstElementChild;
+    svg.setAttribute('width', size.value);
+    svg.setAttribute('height', size.value);
+    svg.style.color = color;
+    // Put light ink on a dark preview while keeping the exported background transparent.
+    const [red, green, blue] = picker.value.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+    preview.dataset.dark = String(!!color && red * .299 + green * .587 + blue * .114 > 160);
+    document.getElementById('size-value').value = size.value + ' px';
+    document.getElementById('color-value').value = color || 'currentColor';
+    inherit.disabled = !color;
+    source.textContent = iconSnippet(item, size.value, color);
+    feedback.textContent = '';
+  }
+
+  preview.onclick = () => playPreview(preview);
+  size.oninput = updateExport;
+  picker.oninput = () => {
+    color = picker.value;
+    updateExport();
+  };
+  inherit.onclick = () => {
+    color = '';
+    picker.value = picker.defaultValue;
+    updateExport();
+  };
+  copy.onclick = () => copyText(source.textContent, copy, 'Copied ' + item.name + ' SVG', feedback);
+  updateExport();
+  dialog.showModal();
+}
+
+function copyIconCode(id, button) {
   const item = iconRegistry.find(icon => icon.id === id);
   if (!item) return;
-  const bundle = iconSnippet(item);
+  return copyText(iconSnippet(item), button, `Copied ${item.name} SVG and CSS`);
+}
+
+async function copyText(text, button, message, feedback) {
   try {
-    await navigator.clipboard.writeText(bundle);
+    await navigator.clipboard.writeText(text);
     const glyph = button?.querySelector('use');
     if (glyph) {
       glyph.setAttribute('href', '#check');
       setTimeout(() => glyph.setAttribute('href', '#copy'), 1400);
     }
-    showToast(`Copied ${item.name} SVG and CSS`);
+    if (feedback) feedback.textContent = message;
+    else showToast(message);
   } catch {
     const dialog = document.getElementById('copy-dialog');
     const source = document.getElementById('copy-source');
-    source.value = bundle;
+    source.value = text;
     dialog.showModal();
     source.focus();
     source.select();
@@ -1976,6 +2112,7 @@ async function handleUserMessage() {
           <button class="btn-action primary" onclick="copyIconCode('${iconId}', this)">
             <svg width="14" height="14" aria-hidden="true"><use href="#copy"/></svg>Copy SVG + CSS
           </button>
+          <button class="btn-action" onclick="customizeIcon('${iconId}')">Customize</button>
         </div>`;
       appendMessage('assistant', bubbleHtml);
     }
@@ -2162,6 +2299,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('next-icon').onclick = () => stepThroughDock(1);
   const stage = document.getElementById('workbench-active-stage');
   document.getElementById('play-motion').onclick = () => playPreview(stage);
+  document.getElementById('customize-current').onclick = () => customizeIcon(selectedIcon);
   const copy = document.getElementById('copy-current');
   copy.onclick = () => copyIconCode(selectedIcon, copy);
   document.getElementById('dynamic-icon-styles').textContent = studioStyles(iconRegistry.map(icon => icon.css).join('\n'));
