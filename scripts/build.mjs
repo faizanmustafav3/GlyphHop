@@ -4,6 +4,7 @@ import { chromium } from 'playwright';
 import { descriptions } from './descriptions.mjs';
 import { iconPage, escape } from './page.mjs';
 import { captureCards } from './cards.mjs';
+import { checkPages } from './check.mjs';
 
 const root = new URL('../', import.meta.url);
 const checking = process.argv.includes('--check');
@@ -77,6 +78,7 @@ ${paths.map(path => `  <url><loc>${escape(home + path)}</loc></url>`).join('\n')
     }
   }
   await captureCards({ page, root, icons, catalog, mark, checking, rebuildCards });
+  if (checking) await checkPages({ page, root, icons, home });
   console.log(`${checking ? 'Checked' : 'Built'} ${icons.length} icon pages, previews and ${paths.length} sitemap URLs.`);
 } finally {
   await browser.close();
