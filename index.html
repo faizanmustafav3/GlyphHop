@@ -850,7 +850,7 @@ svg { display: block; flex-shrink: 0; }
         <div class="library-title"><h2 id="library-heading">Icon library</h2><span class="count" id="total-count" aria-label="Total icons"></span></div>
         <label class="search-box">
           <svg width="15" height="15" aria-hidden="true"><use href="#search"/></svg>
-          <input type="search" id="search-input" aria-label="Search icons" placeholder="Search icons…">
+          <input type="search" id="search-input" aria-label="Search icons by name or keyword" placeholder="Search icons…">
         </label>
       </div>
       <div class="filter-tabs" role="group" aria-label="Filter icons">
@@ -958,6 +958,7 @@ function lineIcon(shapes) {
 const iconRegistry = [
   {
     id: 'projects',
+    keywords: 'directory files open projects',
     name: 'Folder',
     type: 'core',
     typeName: 'Interface',
@@ -967,6 +968,7 @@ const iconRegistry = [
   },
   {
     id: 'artifacts',
+    keywords: 'stack sheets layers',
     name: 'Layers',
     type: 'core',
     typeName: 'Interface',
@@ -976,6 +978,7 @@ const iconRegistry = [
   },
   {
     id: 'scheduled',
+    keywords: 'time schedule timer',
     name: 'Clock',
     type: 'core',
     typeName: 'Turning hands',
@@ -990,6 +993,7 @@ const iconRegistry = [
   },
   {
     id: 'customize',
+    keywords: 'settings controls preferences adjust',
     name: 'Sliders',
     type: 'core',
     typeName: 'Interface',
@@ -999,6 +1003,7 @@ const iconRegistry = [
   },
   {
     id: 'bucket',
+    keywords: 'add create plus storage',
     name: 'Bucket',
     type: 'vector',
     typeName: 'Swinging handle',
@@ -1022,6 +1027,7 @@ const iconRegistry = [
   },
   {
     id: 'cow',
+    keywords: 'animal clover mascot',
     name: 'Clover the Cow',
     type: 'vector',
     typeName: 'Twitching ears',
@@ -1086,6 +1092,7 @@ const iconRegistry = [
   },
   {
     id: 'sun',
+    keywords: 'day sunny light theme weather',
     name: 'Sun',
     type: 'vector',
     typeName: 'Solar Vector',
@@ -1109,6 +1116,7 @@ const iconRegistry = [
   },
   {
     id: 'moon',
+    keywords: 'night stars dark theme',
     name: 'Moon',
     type: 'vector',
     typeName: 'Lunar Vector',
@@ -1144,6 +1152,7 @@ const iconRegistry = [
   },
   {
     id: 'wait',
+    keywords: 'time loading wait sand timer',
     name: 'Hourglass',
     type: 'vector',
     typeName: 'Hourglass Vector',
@@ -1190,6 +1199,7 @@ const iconRegistry = [
   },
   {
     id: 'download',
+    keywords: 'save file import arrow down',
     name: 'Download',
     type: 'core',
     typeName: 'Drop into tray',
@@ -1204,6 +1214,7 @@ const iconRegistry = [
   },
   {
     id: 'upload',
+    keywords: 'send file export arrow up',
     name: 'Upload',
     type: 'core',
     typeName: 'Arrow lift',
@@ -1215,6 +1226,7 @@ const iconRegistry = [
   },
   {
     id: 'duplicate',
+    keywords: 'copy clipboard clone',
     name: 'Duplicate',
     type: 'core',
     typeName: 'Split sheets',
@@ -1227,6 +1239,7 @@ const iconRegistry = [
   },
   {
     id: 'trash',
+    keywords: 'delete remove bin discard',
     name: 'Trash',
     type: 'core',
     typeName: 'Lift the lid',
@@ -1238,6 +1251,7 @@ const iconRegistry = [
   },
   {
     id: 'bookmark',
+    keywords: 'favorite save flag reading',
     name: 'Bookmark',
     type: 'core',
     typeName: 'Save a page',
@@ -1248,6 +1262,7 @@ const iconRegistry = [
   },
   {
     id: 'archive',
+    keywords: 'store storage files inbox',
     name: 'Archive',
     type: 'core',
     typeName: 'Close the box',
@@ -1259,6 +1274,7 @@ const iconRegistry = [
   },
   {
     id: 'search',
+    keywords: 'find magnifying glass zoom',
     name: 'Search',
     type: 'core',
     typeName: 'Zoom in',
@@ -1270,6 +1286,7 @@ const iconRegistry = [
   },
   {
     id: 'menu',
+    keywords: 'hamburger navigation toggle close',
     name: 'Menu',
     type: 'core',
     typeName: 'Morph to close',
@@ -1285,6 +1302,7 @@ const iconRegistry = [
   },
   {
     id: 'refresh',
+    keywords: 'reload rotate sync retry spin',
     name: 'Refresh',
     type: 'core',
     typeName: 'Full spin',
@@ -1295,6 +1313,7 @@ const iconRegistry = [
   },
   {
     id: 'external-link',
+    keywords: 'open new tab navigate arrow',
     name: 'External link',
     type: 'core',
     typeName: 'Pop out',
@@ -1306,6 +1325,7 @@ const iconRegistry = [
   },
   {
     id: 'compass',
+    keywords: 'navigation direction explore',
     name: 'Compass',
     type: 'vector',
     typeName: 'Find north',
@@ -1317,6 +1337,7 @@ const iconRegistry = [
   },
   {
     id: 'map-pin',
+    keywords: 'location place marker gps',
     name: 'Map pin',
     type: 'vector',
     typeName: 'Drop a pin',
@@ -1335,6 +1356,7 @@ const iconRegistry = [
   },
   {
     id: 'play',
+    keywords: 'video start player',
     name: 'Play',
     type: 'media',
     typeName: 'Start playback',
@@ -1346,6 +1368,7 @@ const iconRegistry = [
   },
   {
     id: 'skip-forward',
+    keywords: 'media next song audio fast forward',
     name: 'Next track',
     type: 'media',
     typeName: 'Skip forward',
@@ -1360,6 +1383,7 @@ const iconRegistry = [
   },
   {
     id: 'volume',
+    keywords: 'sound speaker audio loud',
     name: 'Volume',
     type: 'media',
     typeName: 'Sound waves',
@@ -1375,6 +1399,7 @@ const iconRegistry = [
   },
   {
     id: 'equalizer',
+    keywords: 'audio music bars waveform',
     name: 'Equalizer',
     type: 'media',
     typeName: 'Pulse to the beat',
@@ -1394,6 +1419,7 @@ const iconRegistry = [
   },
   {
     id: 'camera',
+    keywords: 'photo lens picture image capture',
     name: 'Camera',
     type: 'media',
     typeName: 'Shutter blink',
@@ -1409,6 +1435,7 @@ const iconRegistry = [
   },
   {
     id: 'microphone',
+    keywords: 'voice audio mic sound recording',
     name: 'Microphone',
     type: 'media',
     typeName: 'Recording pulse',
@@ -1478,16 +1505,30 @@ function renderGallery() {
   const grid = document.getElementById('showcase-grid');
   grid.innerHTML = '';
 
+  const terms = searchQuery.toLowerCase().split(/[\s-]+/).filter(Boolean);
   const filtered = iconRegistry.filter(icon => {
-    const matchesFilter = activeFilter === 'all' || icon.type === activeFilter;
-    const matchesSearch = !searchQuery || icon.name.toLowerCase().includes(searchQuery.toLowerCase()) || icon.typeName.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesFilter && matchesSearch;
+    if (activeFilter !== 'all' && icon.type !== activeFilter) return false;
+    const searchable = [icon.name, icon.typeName, icon.keywords].join(' ').toLowerCase();
+    return terms.every(term => searchable.includes(term));
   });
 
   if (!filtered.length) {
     const empty = document.createElement('p');
     empty.className = 'empty-gallery';
-    empty.textContent = searchQuery ? 'No matching icons. Try another name.' : 'Create an icon in the maker to see it here.';
+    empty.textContent = searchQuery ? 'No matches in this collection. ' : 'Create an icon in the maker to see it here.';
+    if (searchQuery) {
+      const reset = document.createElement('button');
+      reset.className = 'btn-action';
+      reset.textContent = 'Show all icons';
+      reset.onclick = () => {
+        const search = document.getElementById('search-input');
+        search.value = '';
+        searchQuery = '';
+        document.querySelector('[data-filter="all"]').click();
+        search.focus();
+      };
+      empty.appendChild(reset);
+    }
     grid.appendChild(empty);
   }
   filtered.forEach(icon => {
