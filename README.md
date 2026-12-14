@@ -1,10 +1,20 @@
 # GlyphHop
 
-A sun that spins, a cow that twitches its ears, a coffee cup with rising steam. GlyphHop is an animated SVG icon studio by [Faizan Mustafa](https://github.com/faizanmustafav3). Preview an icon, copy its SVG and CSS, and paste it into your own page.
+GlyphHop is an animated SVG icon studio by [Faizan Mustafa](https://github.com/faizanmustafav3). Pick from 27 icons, adjust the size and color, and take the animation with you as a single SVG with embedded CSS.
 
-**[Try GlyphHop in your browser](https://faizanmustafav3.github.io/GlyphHop/)**
+**[Try GlyphHop](https://faizanmustafav3.github.io/GlyphHop/)** · [Preview a purple equalizer](https://faizanmustafav3.github.io/GlyphHop/#icon=equalizer&size=64&color=6243bf)
 
 ![GlyphHop’s motion playground, pastel icon gallery, and icon maker](assets/glyphhop-studio.png)
+
+## Find and export an icon
+
+Search by name or action. Try “delete” for **Trash**, “sound waves” for **Volume**, or “location” for **Map pin**. Bookmark a library icon to find it in **Saved** on the same browser. GlyphHop stores the icon IDs locally when browser storage is available.
+
+Choose **Customize** in the playground or use the sliders button on an icon card. Set a size from 12 to 96 px and pick a color, or use `currentColor` to inherit the surrounding text color when you paste the SVG inline.
+
+- **Copy SVG** gives you markup to paste directly into HTML. The hover animation travels with it and respects reduced motion.
+- **Download SVG** saves the same code as a file. Open it directly in a browser to try the motion.
+- **Copy link** opens the same library icon, size, and color for a teammate. Generated designs stay in the current session and can be copied or downloaded.
 
 ## Try it locally
 
