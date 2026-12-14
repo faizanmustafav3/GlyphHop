@@ -1,0 +1,12 @@
+{
+  "name": "glyphhop",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "cards": "node scripts/build.mjs --cards"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
