@@ -591,9 +591,27 @@ svg { display: block; flex-shrink: 0; }
 }
 #instant-motion { margin-right: auto; min-width: 0; background: #fff; padding-inline: 5px; }
 #instant-suggestions button { overflow-wrap: anywhere; min-width: 0; }
-#ai-setup { display: flex; align-items: center; gap: 8px; }
-#ai-start { color: var(--purple); font-weight: 700; text-align: left; }
+#ai-setup { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; }
+#ai-start { color: var(--purple); font-weight: 700; padding: 0; }
 #ai-option { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+#try-draw {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  color: var(--purple-dark);
+  background: #f4f0ff;
+  border-radius: 9px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+#try-draw:hover { background: #ebe4fc; }
+#try-draw span { margin-left: auto; }
+#cancel-drawing { font-size: 12px; color: var(--purple); text-decoration: underline; margin-left: auto; }
+#drawing-list .quick-tag { overflow-wrap: anywhere; }
+.chat-preview-icon-wrapper.drawn svg { width: 68px; height: 68px; }
 #use-local-ai { accent-color: var(--purple); margin: 0; }
 .icon-credit { margin-top: 9px; font-size: 11px; color: var(--muted); }
 .btn-send, .btn-action.primary {
@@ -1055,7 +1073,7 @@ svg { display: block; flex-shrink: 0; }
       <div class="mode-row">
         <label class="field-label" for="chat-input">Describe your icon</label>
         <select class="model-select" id="model-select" aria-label="Generation mode">
-          <option value="instant">Instant</option><option value="preset">Presets</option><option value="live">My provider</option>
+          <option value="instant">Instant</option><option value="draw">Draw</option><option value="preset">Presets</option><option value="live">My provider</option>
         </select>
       </div>
       <div class="chat-input-wrapper">
@@ -1064,13 +1082,14 @@ svg { display: block; flex-shrink: 0; }
           <select class="model-select" id="instant-motion" aria-label="Animation style">
             <option value="">Auto motion</option>
           </select>
-          <button class="btn-send" id="btn-send"><svg width="14" height="14" aria-hidden="true"><use href="#spark"/></svg>Generate</button>
+          <button id="cancel-drawing" hidden>Cancel</button>
+          <button class="btn-send" id="btn-send"><svg width="14" height="14" aria-hidden="true"><use href="#spark"/></svg><span id="send-label">Generate</span></button>
         </div>
       </div>
       <p class="mode-help" id="mode-help"></p>
       <div id="instant-tools">
         <div id="ai-setup" class="mode-help" hidden>
-          <label id="ai-option" hidden><input type="checkbox" id="use-local-ai"> Interpret with browser AI</label>
+          <label id="ai-option" hidden><input type="checkbox" id="use-local-ai"><span id="ai-option-label">Interpret with browser AI</span></label>
           <button id="ai-start" hidden></button>
           <span id="ai-status" role="status"></span>
         </div>
@@ -1078,6 +1097,11 @@ svg { display: block; flex-shrink: 0; }
       <h3 class="field-label preset-title" id="examples-heading">Try a preset</h3>
       <div class="quick-tags-container" id="preset-list" aria-labelledby="examples-heading"></div>
       <div class="quick-tags-container" id="instant-suggestions" aria-labelledby="examples-heading" hidden></div>
+      <div class="quick-tags-container" id="drawing-list" aria-labelledby="examples-heading" hidden></div>
+      <button id="try-draw" hidden>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1-4L15 2l3 3L7 16zM12 5l3 3M10 17h8"/></svg>
+        Draw a new icon <span aria-hidden="true">→</span>
+      </button>
     </div>
     <div class="chat-messages" id="chat-messages" role="log" aria-label="Icon maker results" aria-live="polite"></div>
     <p class="maker-note">Built by <a href="https://github.com/faizanmustafav3">Faizan Mustafa</a></p>
@@ -1178,6 +1202,7 @@ svg { display: block; flex-shrink: 0; }
 <!-- Toast Message -->
 <div class="toast" id="toast" role="status"></div>
 
+<script src="assets/draw.js" defer></script>
 <script src="assets/instant.js" defer></script>
 <script>
 function lineIcon(shapes) {
@@ -2170,8 +2195,10 @@ async function requestModel(config, instructions, prompt, signal) {
   return result;
 }
 
-async function callAI(prompt, mode, id, selection) {
-  if (mode === 'instant') return instantMaker.generate(prompt, id, selection);
+async function callAI(prompt, mode, id, selection, drawSignal) {
+  if (mode === 'instant' || mode === 'draw') {
+    return instantMaker.generate(prompt, id, selection, { draw: mode === 'draw', signal: drawSignal });
+  }
   if (mode === 'preset') return simulateIconGeneration(prompt);
   const config = connections.get(activeProvider);
   if (!config) throw new Error('Connect a provider to generate a custom icon.');
@@ -2276,18 +2303,28 @@ async function handleUserMessage(selection) {
   const btnSend = document.getElementById('btn-send');
   btnSend.disabled = true;
 
-  const loadingId = 'loading-' + Date.now();
-  appendMessage('assistant', `<p style="color:var(--muted); font-style:italic;">Preparing your icon…</p>`, loadingId);
-
   const mode = document.getElementById('model-select').value;
+  const drawing = mode === 'draw' ? new AbortController() : null;
+  const cancel = document.getElementById('cancel-drawing');
+  if (drawing) {
+    cancel.hidden = false;
+    cancel.onclick = () => drawing.abort();
+    document.getElementById('instant-motion').hidden = true;
+    document.getElementById('model-select').disabled = true;
+    document.getElementById('btn-open-keys').disabled = true;
+  }
+  const loadingId = 'loading-' + Date.now();
+  appendMessage('assistant', `<p style="color:var(--muted); font-style:italic;">${drawing ? 'Drawing on this device…' : 'Preparing your icon…'}</p>`, loadingId);
+
   const iconId = 'gh-' + Array.from(crypto.getRandomValues(new Uint32Array(2)), n => n.toString(36)).join('-');
 
   try {
-    const res = await callAI(text, mode, iconId, selection);
+    const res = await callAI(text, mode, iconId, selection, drawing?.signal);
     const loadingElem = document.getElementById(loadingId);
     if (loadingElem) loadingElem.remove();
 
     if (!res.is_icon_query) {
+      if ((drawing || mode === 'instant') && !input.value) input.value = text;
       appendMessage('assistant', `<p>${escapeHtml(res.message || 'I only create and animate vector icons. Try asking for an icon concept!')}</p>`);
     } else {
       const newIcon = {
@@ -2310,7 +2347,7 @@ async function handleUserMessage(selection) {
             <p>${escapeHtml(res.description || 'Custom animated icon.')}</p>
           </div>
           <button class="chat-preview-stage group" aria-label="Play ${escapeHtml(newIcon.name)} animation" onclick="playPreview(this)">
-            <span class="chat-preview-icon-wrapper">${newIcon.svg}</span>
+            <span class="chat-preview-icon-wrapper${res.drawn ? ' drawn' : ''}">${newIcon.svg}</span>
             <span class="chat-preview-hint">Play motion</span>
           </button>
           <details class="code-drawer">
@@ -2328,9 +2365,21 @@ async function handleUserMessage(selection) {
   } catch (err) {
     const loadingElem = document.getElementById(loadingId);
     if (loadingElem) loadingElem.remove();
+    if (drawing?.signal.aborted) {
+      if (!input.value) input.value = text;
+      appendMessage('assistant', '<p>Drawing canceled.</p>');
+      return;
+    }
     appendMessage('assistant', `<p style="color:#a92e31;">${escapeHtml(err.message)}</p>` +
       (mode === 'live' ? '<p>Open Connect API to review your connection.</p>' : ''));
   } finally {
+    if (drawing) {
+      cancel.hidden = true;
+      cancel.onclick = null;
+      document.getElementById('instant-motion').hidden = false;
+      document.getElementById('model-select').disabled = false;
+      document.getElementById('btn-open-keys').disabled = false;
+    }
     btnSend.disabled = false;
   }
 }
@@ -2398,15 +2447,21 @@ function initKeyModal() {
   function updateMode() {
     const live = mode.value === 'live';
     const instant = mode.value === 'instant';
-    document.getElementById('instant-motion').hidden = !instant;
-    document.getElementById('instant-tools').hidden = !instant;
-    document.getElementById('mode-help').textContent = instant
-      ? 'Search 2,000+ Lucide icons locally. No API key needed.'
+    const draw = mode.value === 'draw';
+    document.getElementById('instant-motion').hidden = !(instant || draw);
+    document.getElementById('instant-tools').hidden = !(instant || draw);
+    document.getElementById('try-draw').hidden = !instant || !window.glyphDraw;
+    document.getElementById('send-label').textContent = draw ? 'Draw icon' : 'Generate';
+    document.getElementById('ai-option-label').textContent = draw ? 'Use browser AI for original drawings' : 'Interpret with browser AI';
+    document.getElementById('mode-help').textContent = draw
+      ? 'Combine two icons or describe a shape. Custom sketches use browser AI when available. No API key needed.'
+      : instant ? 'Search 2,000+ Lucide icons locally. No API key needed.'
       : live ? 'Generating with ' + connections.get(activeProvider).model + '.' : 'Six presets run locally, even offline.';
-    document.getElementById('examples-heading').textContent = live || instant ? 'Try a prompt' : 'Try a preset';
+    document.getElementById('examples-heading').textContent = draw ? 'Try a drawing' : live || instant ? 'Try a prompt' : 'Try a preset';
     mode.querySelector('[value="live"]').textContent = connections.has(activeProvider) ? providers[activeProvider].name : 'My provider';
     document.getElementById('key-status-dot').classList.toggle('active', live);
-    document.getElementById('chat-input').placeholder = instant ? 'Try a bouncing shopping cart or a spinning gear…'
+    document.getElementById('chat-input').placeholder = draw ? 'A dragon riding a bicycle…'
+      : instant ? 'Try a bouncing shopping cart or a spinning gear…'
       : live ? 'Describe an icon and how it should move…' : 'Try a bell, rocket, or coffee cup…';
     window.instantMaker?.suggest();
   }
@@ -2457,6 +2512,18 @@ function initKeyModal() {
   endpoint.addEventListener('input', () => { key.value = ''; });
   form.addEventListener('input', resetTest);
   let localMode = mode.value;
+  function showDrawingTools() {
+    if (!window.glyphDraw || !window.instantMaker || mode.disabled) return;
+    mode.value = 'draw';
+    mode.dispatchEvent(new Event('change'));
+    document.getElementById('chat-input').focus();
+  }
+  document.getElementById('try-draw').onclick = showDrawingTools;
+  function openDrawingLink() {
+    if (location.hash !== '#draw') return;
+    showDrawingTools();
+    document.getElementById('maker').scrollIntoView({ block: 'nearest' });
+  }
   mode.onchange = () => {
     if (mode.value !== 'live') localMode = mode.value;
     if (mode.value === 'live' && !connections.has(activeProvider)) {
@@ -2506,6 +2573,8 @@ function initKeyModal() {
     }
   };
   updateMode();
+  openDrawingLink();
+  window.addEventListener('hashchange', openDrawingLink);
 }
 
 // SETUP EVENTS
@@ -2546,6 +2615,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderGallery();
   if (window.instantMaker) instantMaker.init();
   else document.querySelector('#model-select [value="instant"]').remove();
+  if (!window.glyphDraw || !window.instantMaker) document.querySelector('#model-select [value="draw"]').remove();
   initKeyModal();
   openSharedIcon();
   window.addEventListener('hashchange', openSharedIcon);
