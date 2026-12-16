@@ -1930,6 +1930,7 @@ function openSharedIcon() {
 function customizeIcon(id, settings = new URLSearchParams()) {
   const item = iconRegistry.find(icon => icon.id === id);
   const dialog = document.getElementById('export-dialog');
+  dialog.dataset.sharedHash = settings.has('icon') ? location.hash : '';
   const size = document.getElementById('export-size');
   const picker = document.getElementById('export-color');
   const inherit = document.getElementById('inherit-color');
@@ -2535,8 +2536,11 @@ window.addEventListener('DOMContentLoaded', () => {
   initKeyModal();
   openSharedIcon();
   window.addEventListener('hashchange', openSharedIcon);
-  document.getElementById('export-dialog').addEventListener('close', () => {
-    if (location.hash.startsWith('#icon=')) history.replaceState(null, '', location.pathname + location.search);
+  document.getElementById('export-dialog').addEventListener('close', ({ target }) => {
+    // A queued close event can arrive after the visitor has followed a new share link.
+    if (!target.open && location.hash && location.hash === target.dataset.sharedHash) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
   });
 
   const input = document.getElementById('chat-input');
