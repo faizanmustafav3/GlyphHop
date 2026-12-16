@@ -29,6 +29,12 @@ try {
   await page.route(/^https?:/, route => route.abort());
   await page.goto(new URL('index.html', root).href);
   await publish('assets/lucide.js', await buildCatalog(page));
+  const drawing = await page.evaluate(async () => {
+    const id = 'dragon-bike';
+    const result = await instantMaker.generate('A dragon riding a bicycle', id, null, { draw: true });
+    return iconSnippet({ ...result, id }, 96);
+  });
+  await publish('assets/dragon-bike.svg', drawing + '\n');
   const { icons, home, repo, mark, fonts, favicon } = await page.evaluate(() => ({
     icons: iconRegistry.map(icon => ({
       id: icon.id, name: icon.name, slug: icon.slug || icon.id, path: iconPath(icon), svg: icon.svg,
