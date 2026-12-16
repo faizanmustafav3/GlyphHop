@@ -33,7 +33,15 @@ npm run check
 
 The build updates the homepage directory, individual pages and `sitemap.xml`. It creates any missing previews in `assets/social/`. Use `npm run cards` to refresh existing images after changing the artwork. Review the diff and include generated files with your changes.
 
-The check compares those files with the current library and opens every page in Chromium to test titles, canonical links, sharing metadata, mobile layout and SVG exports. When adding an icon, update the library count in the homepage description and README too.
+The check compares those files with the current library and opens every page in Chromium to test titles, canonical links, sharing metadata, mobile layout and SVG exports. When adding an icon, update the library count in the homepage sharing description and README too.
+
+## Work on the Instant maker
+
+[assets/instant.js](assets/instant.js) handles local search, the optional browser model and the motion templates. The model can suggest a subject and motion. Only a catalog entry and a motion from the fixed list can reach the preview.
+
+The build uses the pinned `@iconify-json/lucide` package. [scripts/catalog.mjs](scripts/catalog.mjs) checks each visible icon’s SVG elements and attributes before writing `assets/lucide.js`. When updating the package, review [Lucide’s license](https://lucide.dev/license), refresh `assets/lucide-LICENSE.txt` if needed and include the regenerated catalog. Check that the icon count in the README matches the new version.
+
+Run `npm run check` to exercise search, motion selection, reduced motion, downloaded SVGs and attribution. Browser AI responses and the download flow are simulated so the check works without a model installed.
 
 ## Suggest an idea
 

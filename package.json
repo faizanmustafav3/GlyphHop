@@ -3,10 +3,11 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --check",
+    "check": "node scripts/build.mjs --check && node scripts/check-instant.mjs",
     "cards": "node scripts/build.mjs --cards"
   },
   "devDependencies": {
+    "@iconify-json/lucide": "1.2.166",
     "playwright": "1.66.0"
   }
 }
