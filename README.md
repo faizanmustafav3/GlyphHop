@@ -2,9 +2,9 @@
 
 GlyphHop is an open-source animated icon maker by [Faizan Mustafa](https://github.com/faizanmustafav3). Describe an icon, pick from 2,184 Lucide shapes and 24 motions, and download an SVG with its CSS animation built in. The **Instant** maker, 27 original icons and six presets work without an account or API key.
 
-**[Try GlyphHop](https://faizanmustafav3.github.io/GlyphHop/)** · [Preview a purple equalizer](https://faizanmustafav3.github.io/GlyphHop/#icon=equalizer&size=64&color=6243bf)
+**[Try GlyphHop](https://faizanmustafav3.github.io/GlyphHop/)** · [Draw an icon](https://faizanmustafav3.github.io/GlyphHop/#draw) · [Preview a purple equalizer](https://faizanmustafav3.github.io/GlyphHop/#icon=equalizer&size=64&color=6243bf)
 
-![GlyphHop’s animated SVG preview, icon library and icon maker](assets/glyphhop-studio.png)
+![GlyphHop’s Draw mode with a dragon riding a bicycle](assets/glyphhop-studio.png)
 
 ## Try an animated icon
 
@@ -40,11 +40,29 @@ Pick **Clover the Cow** in the playground and choose **Play motion** to see its 
 
 ## Make an icon
 
+### Draw a new icon
+
+Choose **Draw** in the icon maker. Type a description and press **Draw icon**, or click an example. These examples work without an API key or a browser model.
+
+| Try typing | What changes |
+| --- | --- |
+| A dragon riding a bicycle | The rider nods while both wheels spin. [Open the exported SVG](assets/dragon-bike.svg). |
+| A seven-point star | Change the number to redraw the star with a different number of points. |
+| A 12-petal flower | The petals are arranged around a central disk. |
+| A cat wearing a crown | The crown tilts above the cat. Try a dog instead. |
+| A moon above a mountain | Swap “above” for “beside” to change the layout. |
+
+Stars, flowers and polygons accept counts from 3 to 16. Combine two shapes with “above”, “below”, “beside”, “inside”, “wearing” or “with”. Draw can use the local Lucide catalog for individual parts. SVG exports include the relevant artwork notices.
+
+For other subjects, enable **Use browser AI for original drawings** on a compatible device. Try “a space capsule with a floating porthole”. GlyphHop asks the on-device model for lines, curves and shapes. It validates the coordinates and animates the moving parts. Sketch quality varies, and a complex request may need simplifying. If the model is unavailable, local shapes and combinations still work. Draw never forwards a prompt to a paid provider.
+
+### More ways to create
+
 **Instant** searches a local copy of [Iconify’s Lucide collection](https://icon-sets.iconify.design/lucide/). Try “a shaking notification bell”, “a rocket flying upwards” or “a bouncing shopping cart”. Pick a match as you type or choose **Generate** for the top match. **Auto motion** uses the description and the shape to choose an animation. Pick a different motion before generating to override it.
 
 The browser loads the catalog from the same site on first use. Search runs on the device. On supported browsers, the [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) can suggest a subject and motion. When the model is ready, you can turn **Interpret with browser AI** off. If setup requires a download, GlyphHop offers a separate button. Local keyword matching works while the model downloads and when the API is unavailable.
 
-Instant combines existing shapes with whole-icon animations. For an original drawing, choose **My provider**. All creations stay in the current tab until reload. Use **Customize** to resize, recolor or download them before closing the page.
+Instant also recognizes local drawing prompts like “a dragon riding a bicycle”. All creations stay in the current tab until reload. Use **Customize** to resize, recolor or download them before closing the page.
 
 **Presets** animate individual parts of a coffee cup, rocket, bell, heart, lightbulb or lightning bolt. Try the coffee cup to see the steam rise.
 
@@ -72,4 +90,4 @@ Have an idea for an icon? Open a GitHub issue describing what it looks like at r
 
 ## License
 
-GlyphHop and its 27 original library icons are distributed under the [MIT License](LICENSE). Instant uses [Lucide](https://lucide.dev/license) artwork from the Iconify dataset. The [Lucide ISC and Feather MIT notices](assets/lucide-LICENSE.txt) are included in each Instant SVG’s `<metadata>`. Keep them with the artwork when distributing it.
+GlyphHop and its 27 original library icons are distributed under the [MIT License](LICENSE). Instant and Draw can use [Lucide](https://lucide.dev/license) artwork from the Iconify dataset. SVGs containing that artwork include the [Lucide ISC and Feather MIT notices](assets/lucide-LICENSE.txt) in `<metadata>`. Keep them with the artwork when distributing it.

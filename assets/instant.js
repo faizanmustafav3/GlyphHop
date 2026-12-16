@@ -50,7 +50,8 @@ window.instantMaker = (() => {
     spinner: 'loader-circle', loading: 'loader-circle', refresh: 'refresh-cw', reload: 'refresh-cw',
     'check-mark': 'check', checkmark: 'check', 'check-mark-circle': 'circle-check', 'checkmark-circle': 'circle-check',
     success: 'circle-check', close: 'x',
-    'hamburger-menu': 'menu', 'menu-button': 'menu'
+    'hamburger-menu': 'menu', 'menu-button': 'menu', tree: 'tree-pine', mountains: 'mountain-snow',
+    'pine-tree': 'tree-pine', 'palm-tree': 'tree-palm', 'cat-face': 'cat', 'dog-face': 'dog'
   };
   const filler = new Set(('a an the i my me we you please can could want need would like show give with for to of ' +
     'and that which this it create build draw design make generate add animated animation animate motion icon ' +
@@ -85,6 +86,7 @@ window.instantMaker = (() => {
     const query = words.filter(word => !filler.has(word));
     let motion = '';
     const subject = query.filter(word => {
+      if (word === 'ring' && !query.includes('bell')) return true;
       if (word === 'heartbeat') { motion ||= 'beat'; return true; }
       const key = Object.keys(motions).find(key => motions[key][0].test(word));
       if (!key) return true;
@@ -131,18 +133,21 @@ window.instantMaker = (() => {
     return `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${data.icons[name]}</svg>`;
   }
 
-  function design(data, name, motion, id, usedAI) {
+  function motionRules(motion, id) {
     const [, duration, frames] = motions[motion];
-    // Reserve space for a full turn or jump even when the SVG is clipped by an image viewer.
     const key = 'gh-instant-' + motion;
-    const svg = `<svg viewBox="-4 -4 32 32" width="20" height="20"><g class="${id}">${data.icons[name]}</g></svg>`;
-    const css = `.${id} { transform-box: fill-box; transform-origin: center; }
+    return `.${id} { transform-box: fill-box; transform-origin: center; }
 .group:hover .${id} { animation: ${key} ${duration}ms ease-in-out; }
 @keyframes ${key} { ${frames} }`;
+  }
+
+  function design(data, name, motion, id, usedAI) {
+    // Reserve space for a full turn or jump even when the SVG is clipped by an image viewer.
+    const svg = `<svg viewBox="-4 -4 32 32" width="20" height="20"><g class="${id}">${data.icons[name]}</g></svg>`;
     return {
       is_icon_query: true, name: label(name), typeName: title(motion) + ' · Lucide',
       description: title(motion) + ' motion · ' + (usedAI ? 'Browser AI' : 'Local search'),
-      svg, css, notice: 'Lucide • ' + name + ' via Iconify. Motion added by GlyphHop.\n' + data.notice
+      svg, css: motionRules(motion, id), notice: 'Lucide • ' + name + ' via Iconify. Motion added by GlyphHop.\n' + data.notice
     };
   }
 
@@ -190,19 +195,26 @@ window.instantMaker = (() => {
     };
   }
 
-  // The model picks a short subject and one motion. It never supplies markup or code.
-  async function interpret(prompt) {
-    if (!byId('use-local-ai').checked) return null;
+  async function askBrowser(prompt, instructions, responseConstraint, signal) {
     let session;
     try {
-      const signal = AbortSignal.timeout(6000);
       const available = await LanguageModel.availability(language);
       if (available !== 'available') return null;
       session = await LanguageModel.create({
         ...language, signal,
-        initialPrompts: [{ role: 'system', content:
-          'Extract one icon subject in simple English (e.g. shopping cart, bell, rocket) and a motion. Use auto for unspecified motion. Return an empty subject for unrelated text.' }]
+        initialPrompts: [{ role: 'system', content: instructions }]
       });
+      const text = await session.prompt(prompt.slice(0, 500), { signal, responseConstraint });
+      return JSON.parse(text);
+    } finally {
+      session?.destroy();
+    }
+  }
+
+  async function interpret(prompt) {
+    if (!byId('use-local-ai').checked) return null;
+    try {
+      const instructions = 'Extract one icon subject in simple English (e.g. shopping cart, bell, rocket) and a motion. Use auto for unspecified motion. Return an empty subject for unrelated text.';
       const responseConstraint = {
         type: 'object',
         properties: {
@@ -211,7 +223,7 @@ window.instantMaker = (() => {
         },
         required: ['subject', 'motion'], additionalProperties: false
       };
-      const answer = JSON.parse(await session.prompt(prompt.slice(0, 500), { signal, responseConstraint }));
+      const answer = await askBrowser(prompt, instructions, responseConstraint, AbortSignal.timeout(6000));
       if (typeof answer?.subject !== 'string' || !/^[a-z][a-z -]{0,60}$/i.test(answer.subject)) return null;
       return {
         subject: answer.subject.toLowerCase().trim().replace(/[ -]+/g, '-'),
@@ -219,26 +231,99 @@ window.instantMaker = (() => {
       };
     } catch {
       return null;
-    } finally {
-      session?.destroy();
     }
   }
 
-  async function generate(prompt, id, selection) {
+  // A composition must match both subjects exactly. Never fill an unknown
+  // part of a drawing with an unrelated partial match.
+  function localDrawing(prompt, id, data) {
+    return window.glyphDraw?.localPlan(prompt, id, part => parse(part, data), subject => {
+      const name = matches(data, subject)[0];
+      if (!name || ![subject, synonyms[subject], data.aliases[subject]].includes(name)) return null;
+      return { name: label(name), body: data.icons[name], notice: name };
+    });
+  }
+
+  function renderDrawing(plan, id, motion, notice, source) {
+    const svg = `<svg viewBox="-4 -4 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${plan.still || ''}<g class="${id}">${plan.moving}</g></svg>`;
+    return {
+      is_icon_query: true, drawn: true, name: plan.name, svg, typeName: title(motion) + ' · Draw',
+      description: title(motion) + ' motion · ' + source,
+      css: motionRules(motion, id) + (plan.css ? '\n' + plan.css : ''),
+      notice: plan.notice ? 'Lucide • ' + plan.notice + ' via Iconify. Composed in GlyphHop.\n' + notice : ''
+    };
+  }
+
+  async function generate(prompt, id, selection, options = {}) {
+    const { draw, signal: drawSignal } = options;
     const override = byId('instant-motion').value;
-    const [data, ai] = await Promise.all([catalog(), selection ? null : interpret(prompt)]);
+    const data = await catalog().catch(error => {
+      if (!draw) throw error;
+      return { icons: {}, aliases: {} };
+    });
+    drawSignal?.throwIfAborted();
     const parsed = parse(prompt, data);
+    const literal = Object.hasOwn(data.icons, parsed.subject);
+    if (!selection && (draw || !literal)) {
+      const plan = localDrawing(prompt, id, data);
+      if (plan) {
+        const motion = override || parsed.motion || plan.motion;
+        return renderDrawing(plan, id, motion, data.notice, plan.notice ? 'Local composition' : 'Local drawing');
+      }
+    }
+    if (draw) {
+      if (!byId('use-local-ai').checked) {
+        return { is_icon_query: false, message: 'This drawing needs browser AI. You can still combine two icons, like “cat wearing a crown”, or draw a shape like “a seven-point star”.' };
+      }
+      const timeout = AbortSignal.timeout(30000);
+      const signal = drawSignal ? AbortSignal.any([drawSignal, timeout]) : timeout;
+      try {
+        const plan = await glyphDraw.fromModel(prompt, askBrowser, Object.keys(motions), signal);
+        signal.throwIfAborted();
+        return renderDrawing(plan, id, override || parsed.motion || plan.motion, '', 'Browser AI drawing');
+      } catch {
+        drawSignal?.throwIfAborted();
+        const problem = signal.aborted ? 'The drawing timed out.' : 'Browser AI couldn’t produce a usable drawing.';
+        return { is_icon_query: false, message: problem + ' Try one simple subject and a short motion.' };
+      }
+    }
+    const ai = selection ? null : await interpret(prompt);
     const direct = matches(data, parsed.subject)[0];
     const suggested = ai && matches(data, ai.subject)[0];
     // Honor an explicit choice or a literal icon name even if the model guesses differently.
     const exact = direct && [parsed.subject, synonyms[parsed.subject], data.aliases[parsed.subject]].includes(direct);
     const name = selection || (exact ? direct : suggested || direct);
     if (!name || !Object.hasOwn(data.icons, name)) {
-      return { is_icon_query: false, message: 'No matching shape. Try a short description like “bouncing shopping cart” or “spinning gear”.' };
+      return { is_icon_query: false, message: 'No matching shape. Try Draw for a new design or search for a shorter name.' };
     }
     const inferredMotion = suggested === name ? ai.motion : '';
     const motion = override || parsed.motion || inferredMotion || defaults[name] || 'pulse';
     return design(data, name, motion, id, suggested === name);
+  }
+
+  async function drawExamples() {
+    const container = byId('drawing-list');
+    if (container.children.length) return;
+    const data = await catalog().catch(() => ({ icons: {}, aliases: {} }));
+    if (container.children.length) return;
+    const examples = [
+      ['Cycling dragon', 'A dragon riding a bicycle'],
+      ['8-petal flower', 'An eight-petal flower'],
+      ['Diamond ring', 'A diamond ring'],
+      ['Ringed planet', 'A ringed planet'],
+      ['Royal cat', 'A cat wearing a crown'],
+      ['7-point star', 'A seven-point star']
+    ];
+    for (const [index, [name, prompt]] of examples.entries()) {
+      const plan = localDrawing(prompt, 'sample', data);
+      if (!plan) continue;
+      const button = document.createElement('button');
+      button.className = 'quick-tag tone-' + tones[index];
+      button.innerHTML = `<span class="preset-icon" aria-hidden="true">${renderDrawing(plan, 'sample', plan.motion, '', '').svg}</span>`;
+      button.append(name);
+      button.onclick = () => sendQuickPrompt(prompt);
+      container.append(button);
+    }
   }
 
   let searchVersion = 0;
@@ -248,14 +333,22 @@ window.instantMaker = (() => {
     const list = byId('instant-suggestions');
     const heading = byId('examples-heading');
     const instant = byId('model-select').value === 'instant';
+    const draw = byId('model-select').value === 'draw';
     const text = input.value.trim();
     list.hidden = true;
-    byId('preset-list').hidden = false;
+    byId('preset-list').hidden = draw;
+    byId('drawing-list').hidden = !draw;
+    if (draw) drawExamples();
     if (!instant) return;
     heading.textContent = 'Try a prompt';
     if (!text) return;
     const data = await catalog().catch(() => null);
     if (!data || version !== searchVersion) return;
+    if (localDrawing(text, 'preview', data)) {
+      heading.textContent = 'Ready to draw · Press Generate';
+      byId('preset-list').hidden = true;
+      return;
+    }
     const results = matches(data, parse(text, data).subject, true);
     if (!results.length) return;
     heading.textContent = 'Pick a match';

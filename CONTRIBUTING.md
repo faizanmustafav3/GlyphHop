@@ -37,11 +37,17 @@ The check compares those files with the current library and opens every page in 
 
 ## Work on the Instant maker
 
-[assets/instant.js](assets/instant.js) handles local search, the optional browser model and the motion templates. The model can suggest a subject and motion. Only a catalog entry and a motion from the fixed list can reach the preview.
+[assets/instant.js](assets/instant.js) handles local search, optional browser model sessions and the motion templates. Instant mode can ask for a subject and motion and match them against the catalog. Draw mode can also generate new geometry.
 
 The build uses the pinned `@iconify-json/lucide` package. [scripts/catalog.mjs](scripts/catalog.mjs) checks each visible icon’s SVG elements and attributes before writing `assets/lucide.js`. When updating the package, review [Lucide’s license](https://lucide.dev/license), refresh `assets/lucide-LICENSE.txt` if needed and include the regenerated catalog. Check that the icon count in the README matches the new version.
 
 Run `npm run check` to exercise search, motion selection, reduced motion, downloaded SVGs and attribution. Browser AI responses and the download flow are simulated so the check works without a model installed.
+
+## Work on Draw mode
+
+[assets/draw.js](assets/draw.js) uses a 24 × 24 canvas for both local layouts and model drawings. Keep static and moving layers separate. Pass through the source names for any Lucide layers so the export includes the license notices.
+
+The browser model can return up to 16 strokes. The renderer validates numeric coordinates and reconstructs each line, curve, circle or rectangle. Keep user text and raw model output out of SVG markup and CSS. Add coverage in [scripts/check-draw.mjs](scripts/check-draw.mjs) for new primitives or layouts. Run `npm run build` to refresh the cycling dragon example and `npm run check` to run the browser tests.
 
 ## Suggest an idea
 
